@@ -134,6 +134,28 @@ table.score td.r,table.score th.r{text-align:right}
 .opt .res{padding:5px 0}
 .opt .res .v{font-size:17px}
 a{color:var(--gold)}
+.pools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.pools .pchip:first-child{grid-column:1/-1}
+.pchip{display:flex;align-items:center;gap:6px;min-width:0;background:#0f0f16;border:1.5px solid var(--line);border-radius:10px;padding:9px 8px;font-size:13.5px;font-weight:700;cursor:pointer;user-select:none}
+.pchip input{width:18px;height:18px;accent-color:var(--red);flex:none}
+.pchip i{font-style:normal;flex:none;font-size:16px}
+.pchip span{flex:1;line-height:1.2}
+.pchip em{font-style:normal;font-size:12px;color:var(--muted);font-weight:600}
+.pchip.on{border-color:var(--red2);background:rgba(212,20,28,.12)}
+.pchip.ro{cursor:default}
+/* ===== fotos ===== */
+.flg{width:18px;height:13px;object-fit:cover;border-radius:2px;vertical-align:-1px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.fphoto{position:relative;height:250px;margin:-6px auto 4px;display:flex;align-items:flex-end;justify-content:center}
+.fphoto:before{content:"";position:absolute;left:50%;bottom:6px;width:200px;height:200px;transform:translateX(-50%);background:radial-gradient(circle,rgba(212,20,28,.45),transparent 68%);pointer-events:none}
+.fphoto img{position:relative;height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(0,0,0,.7))}
+.fphoto .fb{display:none}
+.fphoto:not(.hasph){height:auto}
+.fphoto:not(.hasph) .fb{display:grid}
+.fphoto:not(.hasph):before{display:none}
+.mface{position:relative;width:38px;height:38px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-weight:800;font-size:12px}
+.mface img{position:absolute;width:250%;max-width:none;height:auto;left:50%;top:-3%;transform:translateX(-50%)}
+.mface.hasph{background:#20202c!important}
+.mface.hasph span{visibility:hidden}
 /* ===== tema octógono ===== */
 body{background:
   radial-gradient(700px 420px at 50% -8%, rgba(212,20,28,.30), transparent 65%),
@@ -287,6 +309,9 @@ const FIGHTERS = [
   ["Holly Holm","The Preacher's Daughter","US","Galo","F","L",[86,92,70,70,84,82,82,86]],
   ["Miesha Tate","Cupcake","US","Galo","F","L",[72,60,86,82,86,80,62,76]],
   ["Carla Esparza","Cookie Monster","US","Palha","F","L",[64,58,90,76,86,80,52,76]],
+  ["Germaine de Randamie","The Iron Lady","NL","Pena","F","L",[88,86,58,62,80,84,84,82]],
+  ["Cat Zingano","Alpha","US","Galo","F","L",[78,70,82,74,84,82,76,74]],
+  ["Cláudia Gadelha","","BR","Palha","F","L",[78,66,88,84,74,82,70,78]],
   ["Valentina Shevchenko","Bullet","KG","Mosca","F","A",[90,94,82,86,92,88,78,97]],
   ["Zhang Weili","Magnum","CN","Palha","F","A",[90,84,84,78,88,86,86,86]],
   ["Rose Namajunas","Thug","US","Palha","F","A",[86,84,72,82,86,72,70,88]],
@@ -300,16 +325,59 @@ const FIGHTERS = [
   ["Manon Fiorot","The Beast","FR","Mosca","F","A",[84,84,72,68,88,84,74,86]],
 ].map((a,id)=>({id,name:a[0],nick:a[1],cc:a[2],wc:a[3],sex:a[4],era:a[5],r:a[6]}));
 
-const POOLS = {
-  all:{n:'Todos', f:()=>true},
-  M:{n:'Só masculino', f:x=>x.sex==='M'},
-  F:{n:'Só feminino', f:x=>x.sex==='F'},
-  L:{n:'Só lendas', f:x=>x.era==='L'},
-  A:{n:'Só geração atual', f:x=>x.era==='A'},
+/* ===== FOTOS =====
+   As fotos ficam na pasta abaixo, ao lado do index.html. Para adicionar outra, coloque o arquivo
+   na pasta e acrescente uma linha aqui: "Nome igual ao da lista": "arquivo".
+   Lutador sem foto continua aparecendo com as iniciais. */
+const PHOTO_DIR = 'Lutadores/';
+const PHOTOS = {
+  "Israel Adesanya": "ADESANYA_ISRAEL_L_12-05.avif",
+  "Magomed Ankalaev": "ANKALAEV_MAGOMED_L_07-25.avif",
+  "Tom Aspinall": "ASPINALL_TOM_L_07-22.avif",
+  "Gilbert Burns": "BURNS_GILBERT_L_04-18.avif",
+  "Khamzat Chimaev": "CHIMAEV_KHAMZAT_L_10-26.avif",
+  "Paulo Costa": "COSTA_PAULO_L_07-19.avif",
+  "Dricus du Plessis": "DU_PLESSIS_DRICUS_L_07-18.avif",
+  "Merab Dvalishvili": "DVALISHVILI_MERAB_L_08-20.avif",
+  "Leon Edwards": "EDWARDS_LEON_L_11-15.avif",
+  "Deiveson Figueiredo": "FIGUEIREDO_DEIVESON_L_10-03.avif",
+  "Justin Gaethje": "GAETHJE_JUSTIN_R_BELT_06-14.avif",
+  "Ciryl Gane": "GANE_CIRYL_L_BELT_11-14.avif",
+  "Jamahal Hill": "HILL_JAMAHAL_L_06-21.avif",
+  "Max Holloway": "HOLLOWAY_MAX_L_04-13.avif",
+  "Diego Lopes": "LOPES_DIEGO_L_06-14.avif",
+  "Islam Makhachev": "MAKHACHEV_ISLAM_L_BELT_01-18.avif",
+  "Belal Muhammad": "MUHAMMAD_BELAL_L_06-06.avif",
+  "Francis Ngannou": "NGANNOU_FRANCIS_L_03-27.avif",
+  "Bo Nickal": "NICKAL_BO_L_06-14.avif",
+  "Charles Oliveira": "OLIVEIRA_CHARLES_L_10-11.avif",
+  "Sean O'Malley": "OMALLEY_SEAN_L_06-14.avif",
+  "Alexandre Pantoja": "PANTOJA_ALEXANDRE_L_09-19.avif",
+  "Alex Pereira": "PEREIRA_ALEX_L.avif",
+  "Dustin Poirier": "POIRIER_DUSTIN_L_06-01.avif",
+  "Jiří Procházka": "PROCHAZKA_JIRI_L_11-21.avif",
+  "Aljamain Sterling": "STERLING_ALJAMAIN_L_11-21.avif",
+  "Sean Strickland": "STRICKLAND_SEAN_L_BELT_01-20.avif",
+  "Ilia Topuria": "TOPURIA_ILIA_L_06-28.avif",
+  "Arman Tsarukyan": "TSARUKYAN_ARMAN_L_09-19.avif",
+  "Alexander Volkanovski": "VOLKANOVSKI_ALEXANDER_L_BELT_10-24.avif",
+  "Petr Yan": "YAN_PETR_L_BELT_10-24.avif",
 };
+FIGHTERS.forEach(f=>{ if(PHOTOS[f.name]){ const fn=encodeURIComponent(PHOTOS[f.name]); f.photo = PHOTO_DIR + fn; f.photo2 = fn; } });
+
+// grupos de lutadores que o host pode combinar
+const POOLS = {
+  MA:{n:'Masculino atual',  i:'👊', f:x=>x.sex==='M'&&x.era==='A'},
+  ML:{n:'Masculino lendas', i:'🏛️', f:x=>x.sex==='M'&&x.era==='L'},
+  FA:{n:'Feminino atual',   i:'💪', f:x=>x.sex==='F'&&x.era==='A'},
+  FL:{n:'Feminino lendas',  i:'👑', f:x=>x.sex==='F'&&x.era==='L'},
+};
+const POOL_KEYS = Object.keys(POOLS);
+const normPool = v => { const a = Array.isArray(v) ? v.filter(k=>POOLS[k]) : []; return a.length ? [...new Set(a)] : [...POOL_KEYS]; };
+const poolFighters = keys => FIGHTERS.filter(f=>keys.some(k=>POOLS[k].f(f)));
 const ROUNDS = SKILLS.length;
 const MAX_PLAYERS = 12;
-const DEFAULT_SETTINGS = {timer:20, pool:'all', casual:false};
+const DEFAULT_SETTINGS = {timer:20, pool:[...POOL_KEYS], casual:false};
 const TOPIC_BASE = 'lutadorperfeito/v1/';
 const PEER_PREFIX = 'lutadorperfeito-v1-';
 
@@ -320,10 +388,19 @@ const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>
 const rnd = n => Math.floor(Math.random()*n);
 const pick = a => a[rnd(a.length)];
 const now = () => Date.now();
-const flag = cc => cc ? cc.toUpperCase().replace(/./g,c=>String.fromCodePoint(127397+c.charCodeAt(0))) : '';
+const flag = cc => cc ? `<img class="flg" src="https://flagcdn.com/w40/${cc.toLowerCase()}.png" alt="${cc}" onerror="this.replaceWith(document.createTextNode('${cc}'))">` : '';
 const hash = s => { let h=0; for (const c of String(s)) h=(h*31+c.charCodeAt(0))|0; return Math.abs(h); };
 const initials = s => String(s).split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const avStyle = s => { const h=hash(s)%360; return `background:linear-gradient(135deg,hsl(${h} 70% 45%),hsl(${(h+40)%360} 70% 28%))`; };
+// tenta a pasta Lutadores/ ao lado do index.html; se não achar, tenta na mesma pasta do index.html
+function photoFail(img){ if(img.dataset.alt && !img.dataset.tried){ img.dataset.tried='1'; img.src=img.dataset.alt; return; } const el=img.parentNode; el.classList.remove('hasph'); img.remove(); }
+function bigPhoto(f){
+  if(f.photo) return `<div class="fphoto hasph"><img src="${f.photo}" data-alt="${f.photo2}" alt="${esc(f.name)}" onerror="photoFail(this)"><div class="bigav fb" style="${avStyle(f.name)}">${esc(initials(f.name))}</div></div>`;
+  return `<div class="bigav" style="${avStyle(f.name)}">${esc(initials(f.name))}</div>`;
+}
+function miniFace(f){
+  return `<div class="mface ${f.photo?'hasph':''}" style="${avStyle(f.name)}"><span>${esc(initials(f.name))}</span>${f.photo?`<img src="${f.photo}" data-alt="${f.photo2}" alt="" loading="lazy" onerror="photoFail(this)">`:''}</div>`;
+}
 const ncls = v => v>=90?'n90':v>=80?'n80':v>=70?'n70':v>=60?'n60':'n0';
 const tier = o => o>=95?'GOAT do Octógono':o>=90?'Campeão linear':o>=85?'Desafiante ao cinturão':o>=80?'Top 5 da divisão':o>=75?'Top 15 do ranking':o>=70?'Card principal':o>=60?'Card preliminar':'Contender Series';
 let splashT;
@@ -355,6 +432,11 @@ function beltSVG(val, label='OVR', w=280){
 }
 const genCode = () => { const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s=''; for(let i=0;i<5;i++) s+=A[rnd(A.length)]; return s; };
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
+// alguns ambientes (pré-visualização dentro de iframe) não deixam mexer no endereço; aí só ignora
+function setUrlHash(h){
+  try{ history.replaceState(null,'', location.pathname+location.search+h); }
+  catch(e){ try{ if(h) location.hash=h; }catch(_){} }
+}
 
 function getMyId(){
   let id = sessionStorage.getItem('lp_pid');
@@ -472,7 +554,7 @@ function hostHandle(from, msg, via, conn){
       const s = msg.settings||{};
       H.settings = {
         timer: [0,10,20,30].includes(+s.timer) ? +s.timer : 20,
-        pool: POOLS[s.pool] ? s.pool : 'all',
+        pool: normPool(s.pool),
         casual: !!s.casual,
       };
       changed(); break;
@@ -503,7 +585,7 @@ function deal(){
   // cada jogador recebe um lutador aleatório. Na mesma rodada ninguém recebe o mesmo
   // lutador que outro (quando há lutadores suficientes). Entre rodadas pode repetir entre jogadores,
   // mas o mesmo jogador não recebe o mesmo lutador duas vezes na partida.
-  const pool = FIGHTERS.filter(POOLS[H.settings.pool].f).map(f=>f.id);
+  const pool = poolFighters(normPool(H.settings.pool)).map(f=>f.id);
   const usedRound = new Set();
   const act = activePlayers().sort(()=>Math.random()-.5);
   for(const p of act){
@@ -704,7 +786,7 @@ async function createRoom(name, restore){
   else { H = newHostState(code, false); addPlayer(myId, name, true); H.players[myId].via='local'; }
   hideOverlay();
   U.screen='room';
-  history.replaceState(null,'', location.pathname+location.search+'#sala='+code);
+  setUrlHash('#sala='+code);
   startHostLoop(); changed(true);
 }
 function startSolo(name){
@@ -775,7 +857,7 @@ async function joinRoom(code, silent){
   hideOverlay();
   Net.lastHostMsg=now(); U.screen='room'; render();
   sessionStorage.setItem('lp_clientroom', code);
-  history.replaceState(null,'', location.pathname+location.search+'#sala='+code);
+  setUrlHash('#sala='+code);
   clearInterval(Net.pingT);
   Net.pingT=setInterval(()=>{
     clientSend({t:'ping'});
@@ -829,7 +911,7 @@ function leaveToHome(msg){
   sessionStorage.removeItem('lp_hostroom'); sessionStorage.removeItem('lp_clientroom');
   setTimeout(closeNet, 300);
   H=null; S=null; lastBroadcastSig=''; U.screen='home'; U.sel=null;
-  history.replaceState(null,'', location.pathname+location.search);
+  setUrlHash('');
   hideOverlay(); render();
   if(msg) toast(msg, 3500);
 }
@@ -976,13 +1058,22 @@ function viewLobby(){
     <div class="set">
       <div><div class="small" style="margin-bottom:4px">Tempo por round</div>
         <select id="sTimer" ${dis} onchange="sendSettings()">${[[10,'10 segundos'],[20,'20 segundos'],[30,'30 segundos'],[0,'Sem timer']].map(([v,n])=>`<option value="${v}" ${st.timer===v?'selected':''}>${n}</option>`).join('')}</select></div>
-      <div><div class="small" style="margin-bottom:4px">Lutadores</div>
-        <select id="sPool" ${dis} onchange="sendSettings()">${Object.entries(POOLS).map(([k,v])=>`<option value="${k}" ${st.pool===k?'selected':''}>${v.n} (${FIGHTERS.filter(v.f).length})</option>`).join('')}</select></div>
     </div>
+    ${poolPicker(st, dis)}
     <label class="toggle"><input type="checkbox" id="sCasual" ${st.casual?'checked':''} ${dis} onchange="sendSettings()"> Modo casual (mostrar as notas durante o draft)</label>
   </div>
   ${hasScore?scoreTable():''}
   ${host?`<button class="btn red" onclick="startGame()">🔔 IT'S TIME! Começar o evento</button>`:`<p class="hint">Aguardando o host bater o gongo...</p>`}`;
+}
+function poolPicker(st, dis){
+  const sel = normPool(st.pool), all = sel.length===POOL_KEYS.length;
+  const box = (id, on, extra, ic, txt, n) => `<label class="pchip ${on?'on':''} ${dis?'ro':''}"><input type="checkbox" ${id} ${on?'checked':''} ${dis} ${extra}><i>${ic}</i><span>${txt}</span><em>${n}</em></label>`;
+  return `<div class="small" style="margin:12px 0 6px">Lutadores da partida (marque quantos quiser)</div>
+  <div class="pools">
+    ${box('id="pAll"', all, 'onchange="poolAll(this.checked)"', '🌎', 'Todos', FIGHTERS.length)}
+    ${POOL_KEYS.map(k=>box(`data-pool="${k}"`, sel.includes(k), 'onchange="sendSettings()"', POOLS[k].i, POOLS[k].n, FIGHTERS.filter(POOLS[k].f).length)).join('')}
+  </div>
+  <p class="small" style="margin-top:6px">${poolFighters(sel).length} lutadores no sorteio</p>`;
 }
 function scoreTable(){
   const ps=S.order.map(id=>S.players[id]).slice().sort((a,b)=>b.pts-a.pts||b.wins-a.wins);
@@ -1026,7 +1117,7 @@ function viewPick(){
   ${S.settings.timer?'<div class="timerbar" id="tBar"><i></i></div>':''}
   <div class="card fighter ${dealAnim()}">
     <div class="tape-h">TALE OF THE TAPE · ROUND ${S.round}</div>
-    <div class="bigav" style="${avStyle(f.name)}">${esc(initials(f.name))}</div>
+    ${bigPhoto(f)}
     <div class="fname display">${esc(f.name)}</div>
     ${f.nick?`<div class="fnick">"${esc(f.nick)}"</div>`:''}
     <div class="tape"><div><span>País</span><b>${flag(f.cc)} ${esc(f.cc)}</b></div><div><span>Divisão</span><b>${esc(f.wc)}</b></div><div><span>Era</span><b>${f.era==='L'?'Lenda':'Atual'}</b></div></div>
@@ -1049,7 +1140,7 @@ function viewReveal(){
 }
 function resultRows(slots, anim, baseDelay=0){
   return SKILLS.map((sk,s)=>{ const f=slots[s]; if(f==null) return ''; const F=FIGHTERS[f], v=F.r[s];
-    return `<div class="res ${anim?'pop':''}" style="animation-delay:${baseDelay+s*.22}s"><div class="ic">${sk.i}</div>
+    return `<div class="res ${anim?'pop':''}" style="animation-delay:${baseDelay+s*.22}s"><div class="ic">${sk.i}</div>${miniFace(F)}
       <div><div class="sn">${sk.n}</div><div class="fn">${flag(F.cc)} ${esc(F.name)}</div></div>
       <div class="v ${ncls(v)}">${v}</div></div>`; }).join('');
 }
@@ -1123,7 +1214,13 @@ function confirmPick(){
 function sendSettings(){
   if(!amHost()) return;
   const g=id=>$(id);
-  clientSend({t:'settings', settings:{ timer:+g('#sTimer').value, pool:g('#sPool').value, casual:g('#sCasual').checked }});
+  let pool = [...document.querySelectorAll('[data-pool]')].filter(x=>x.checked).map(x=>x.dataset.pool);
+  if(!pool.length){ toast('Escolha pelo menos um grupo de lutadores.'); render(); return; }
+  clientSend({t:'settings', settings:{ timer:+g('#sTimer').value, pool, casual:g('#sCasual').checked }});
+}
+function poolAll(on){
+  if(!on){ toast('Para tirar o "Todos", desmarque um dos grupos.'); render(); return; }
+  document.querySelectorAll('[data-pool]').forEach(x=>x.checked=true); sendSettings();
 }
 function startGame(){ Sound.init(); clientSend({t:'start'}); }
 function backLobby(){ clientSend({t:'lobby'}); }
