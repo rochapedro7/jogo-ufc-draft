@@ -5,197 +5,197 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>UFC Draft Night · Lutador Perfeito</title>
 <meta name="description" content="Monte o lutador perfeito do UFC habilidade por habilidade e dispute com seus amigos em uma sala online.">
-<meta name="theme-color" content="#0b0b10">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js"></script>
 <style>
 :root{
-  --bg:#0b0b10; --bg2:#14141c; --card:#1b1b26; --line:#2a2a3a;
-  --txt:#f2f2f5; --muted:#9a9ab0; --red:#d4141c; --red2:#ff3b3b; --gold:#f5c542;
-  --green:#3ddc84; --lime:#b6e34a; --orange:#ff9a3c; --bad:#ff5a5a;
-  --r:14px;
+  --bg:#000; --panel:#0d0d0d; --panel2:#151515; --line:#252525; --line2:#333;
+  --txt:#fff; --muted:#8e8e8e; --red:#d20a0a; --red2:#ff2a2a; --gold:#c9a24a; --blue:#1f5fd1;
+  --green:#2fcb6b; --orange:#ff8a1f; --bad:#ff4545;
+  --disp:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
+  --body:'Barlow',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100%}
-body{background:
-  radial-gradient(900px 500px at 50% -10%, rgba(212,20,28,.22), transparent 60%),
-  radial-gradient(600px 400px at 100% 100%, rgba(245,197,66,.07), transparent 60%), var(--bg);
-  background-attachment:fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+html,body{background:var(--bg);color:var(--txt);font-family:var(--body);font-size:16px;min-height:100%}
+body{background:linear-gradient(180deg,#140202 0,#000 260px) fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 input,select{font:inherit;color:var(--txt)}
 .wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
-.display{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.04em;font-weight:400}
-h1.logo{font-size:56px;line-height:.9;text-align:center;margin:18px 0 4px}
-h1.logo span{color:var(--red2)}
-.sub{color:var(--muted);text-align:center;font-size:14px;margin-bottom:22px}
-.card{background:linear-gradient(180deg,var(--card),#161620);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
-.label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px;font-weight:600}
-.inp{width:100%;background:#0f0f16;border:1px solid var(--line);border-radius:10px;padding:13px 14px;font-size:16px;outline:none}
+.display{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+.sub{color:#b5b5b5;text-align:center;font-size:15px;line-height:1.45;margin:0 8px 20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:16px;margin-bottom:10px}
+.card.accent{border-top:3px solid var(--red)}
+.card.gold{border-top:3px solid var(--gold)}
+.label{font-family:var(--disp);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.label:before{content:"";width:4px;height:14px;background:var(--red);flex:none}
+.inp{width:100%;background:#000;border:1px solid var(--line2);border-radius:2px;padding:13px 14px;font-size:17px;font-weight:500;outline:none}
 .inp:focus{border-color:var(--red)}
-.inp.code{text-transform:uppercase;letter-spacing:.3em;font-weight:800;text-align:center}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:12px;font-weight:800;font-size:16px;transition:transform .08s,filter .15s}
-.btn:active{transform:scale(.98)}
-.btn.red{background:linear-gradient(180deg,var(--red2),var(--red));box-shadow:0 6px 20px rgba(212,20,28,.35)}
-.btn.gold{background:linear-gradient(180deg,#ffd768,#e0ac22);color:#1a1300}
-.btn.ghost{background:#20202c;border:1px solid var(--line)}
-.btn:disabled{filter:grayscale(1) brightness(.6);cursor:not-allowed}
+.inp.code{font-family:var(--disp);text-transform:uppercase;letter-spacing:.35em;font-weight:800;font-size:22px;text-align:center;padding:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px;border-radius:2px;font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:.06em;text-transform:uppercase;transition:background .15s,transform .08s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:active{transform:scale(.985)}
+.btn.red{background:var(--red);color:#fff}
+.btn.red:hover{background:#e81515}
+.btn.ghost{background:transparent;border:1px solid #444;color:#fff}
+.btn.ghost:hover{border-color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:10px}
 .row>*{flex:1}
 .mt{margin-top:10px}
-.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:14px 0}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;margin:14px 0}
 .or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
-details.how summary{cursor:pointer;font-weight:700;list-style:none}
+details.how summary{cursor:pointer;list-style:none;font-family:var(--disp);font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.08em;display:flex;justify-content:space-between}
+details.how summary:after{content:"+";color:var(--red);font-size:22px;line-height:1}
+details.how[open] summary:after{content:"–"}
 details.how summary::-webkit-details-marker{display:none}
-details.how ol{margin:10px 0 0 18px;color:#d0d0dc;font-size:14px;line-height:1.55}
+details.how ol{margin:12px 0 0 18px;color:#cfcfcf;font-size:15px;line-height:1.55}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.chip{display:inline-flex;align-items:center;gap:6px;background:#1d1d29;border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
-.chip.red{border-color:rgba(255,59,59,.5);color:#ffb3b3}
-.iconbtn{width:38px;height:38px;border-radius:10px;background:#1d1d29;border:1px solid var(--line);display:grid;place-items:center;font-size:17px}
-.codebig{font-size:54px;text-align:center;letter-spacing:.18em;line-height:1;color:var(--gold)}
-.players{display:flex;flex-direction:column;gap:8px}
-.pl{display:flex;align-items:center;gap:10px;background:#15151e;border:1px solid var(--line);border-radius:12px;padding:9px 10px}
-.pl .nm{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#111;border:1px solid var(--line2);padding:5px 10px;border-radius:2px;font-size:13px;font-weight:600;white-space:nowrap;text-transform:uppercase;letter-spacing:.06em}
+.chip .d{width:7px;height:7px;border-radius:50%;background:#555;flex:none}
+.chip .d.ok{background:var(--green)}.chip .d.wait{background:var(--orange)}
+.iconbtn{width:40px;height:40px;border-radius:2px;background:#111;border:1px solid var(--line2);display:grid;place-items:center;color:#ddd}
+.iconbtn svg{width:19px;height:19px}
+.iconbtn:hover{border-color:#fff;color:#fff}
+.codebig{font-family:var(--disp);font-weight:800;font-size:60px;text-align:center;letter-spacing:.2em;line-height:1;color:#fff;padding-left:.2em}
+.players{display:flex;flex-direction:column;gap:6px}
+.pl{display:flex;align-items:center;gap:10px;background:#080808;border:1px solid var(--line);border-radius:2px;padding:8px 10px}
+.pl .nm{flex:1;font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pl .st{font-size:12px;color:var(--muted)}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}
-.dot.off{background:#555}
-.av{width:34px;height:34px;flex:none;display:grid;place-items:center;font-weight:800;font-size:13px;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.dot.off{background:#444}
+.av{width:34px;height:34px;flex:none;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:15px;border-radius:2px}
+.hosttag{font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:.1em;background:var(--gold);color:#000;padding:1px 5px;border-radius:2px;margin-left:6px;vertical-align:2px}
 .set{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.set select{width:100%;background:#0f0f16;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px}
+.set select{width:100%;background:#000;border:1px solid var(--line2);border-radius:2px;padding:10px;font-size:15px;font-weight:600}
 .set select:disabled{opacity:.7}
-.toggle{display:flex;align-items:center;gap:10px;font-size:14px;margin-top:10px}
-.toggle input{width:20px;height:20px;accent-color:var(--red)}
-.timerbar{height:6px;border-radius:6px;background:#22222e;overflow:hidden;margin-bottom:12px}
-.timerbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red2));width:100%;transition:width .25s linear}
+.toggle{display:flex;align-items:center;gap:10px;font-size:15px;margin-top:12px}
+.toggle input{width:18px;height:18px;accent-color:var(--red)}
+.timerbar{height:4px;background:#1c1c1c;overflow:hidden;margin-bottom:12px}
+.timerbar i{display:block;height:100%;background:#fff;width:100%;transition:width .25s linear}
 .timerbar.hurry i{background:var(--red2)}
-.fighter{position:relative;overflow:hidden;text-align:center;padding:20px 14px 18px}
-.fighter:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(212,20,28,.18),transparent 30%);animation:spin 8s linear infinite;pointer-events:none}
-@keyframes spin{to{transform:rotate(1turn)}}
+.fighter{position:relative;overflow:hidden;text-align:center;padding:18px 14px 16px;border-top:3px solid var(--red)}
 .fighter>*{position:relative}
-.bigav{width:96px;height:96px;margin:0 auto 10px;display:grid;place-items:center;font-size:34px;font-weight:800;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
-.fname{font-size:40px;line-height:1}
-.fnick{color:var(--gold);font-weight:700;font-size:14px;margin-top:4px}
-.fmeta{color:var(--muted);font-size:13px;margin-top:6px}
-.deal{animation:deal .45s cubic-bezier(.2,1.4,.4,1)}
-@keyframes deal{from{transform:translateY(16px) scale(.94);opacity:0}to{transform:none;opacity:1}}
-.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.slot{position:relative;text-align:left;background:#15151e;border:1.5px solid var(--line);border-radius:12px;padding:10px 11px;min-height:66px;display:flex;flex-direction:column;justify-content:center;gap:3px}
-.slot .sk{font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px}
-.slot .who{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.slot.open{border-style:dashed;border-color:#3a3a50}
-.slot.open:hover{border-color:#5a5a78}
-.slot.sel{border:1.5px solid var(--red2);background:rgba(212,20,28,.14);box-shadow:0 0 0 3px rgba(212,20,28,.18)}
-.slot.full{opacity:.62;cursor:default}
-.slot.just{opacity:1;border-color:var(--gold)}
-.slot .nt{position:absolute;right:9px;top:9px;font-weight:800;font-size:15px}
-.n90{color:var(--gold)}.n80{color:var(--green)}.n70{color:var(--lime)}.n60{color:var(--orange)}.n0{color:var(--bad)}
-.waitline{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.hint{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
-.locked{text-align:center;padding:14px;color:var(--green);font-weight:800}
-.rv{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.bigav{width:96px;height:96px;margin:0 auto 10px;display:grid;place-items:center;font-family:var(--disp);font-size:40px;font-weight:800;border-radius:2px}
+.fname{font-family:var(--disp);font-weight:800;font-style:italic;font-size:44px;line-height:.95;text-transform:uppercase}
+.fnick{color:var(--gold);font-weight:600;font-size:15px;margin-top:4px;font-style:italic}
+.deal{animation:deal .4s cubic-bezier(.2,1.2,.4,1)}
+@keyframes deal{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+.slots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.slot{position:relative;text-align:left;background:#080808;border:1px solid var(--line2);border-radius:2px;padding:10px 10px 10px 54px;min-height:64px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.slot .sico{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:36px;height:36px}
+.slot .sk{font-family:var(--disp);font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:1.05;padding-right:22px}
+.slot .who{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot.open:hover{border-color:#777}
+.slot.sel{border-color:var(--red2);background:#1a0303;box-shadow:inset 0 0 0 1px var(--red2)}
+.slot.full{opacity:.55;cursor:default}
+.slot .nt{position:absolute;right:8px;top:7px;font-family:var(--disp);font-weight:800;font-size:19px}
+.n90{color:#3d9bff}.n80{color:var(--green)}.n70{color:#f2c230}.n60{color:var(--orange)}.n0{color:var(--bad)}
+.waitline{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.hint{color:var(--muted);font-size:14px;text-align:center;margin-top:8px}
+.locked{text-align:center;padding:14px;font-family:var(--disp);font-weight:700;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.rv{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .rv:last-child{border-bottom:0}
 .rv b{color:#fff}
-.tag{font-size:11px;padding:2px 7px;border-radius:999px;background:#2a2a38;color:var(--muted);font-weight:700}
-.tag.auto{background:rgba(255,154,60,.15);color:var(--orange)}
-.ovr{font-size:96px;line-height:.85;text-align:center}
-.tier{text-align:center;font-weight:800;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;font-size:14px;margin-top:4px}
+.rv .sico{width:24px;height:24px;vertical-align:-6px}
+.tag{font-size:11px;padding:2px 6px;border-radius:2px;background:#222;color:var(--muted);font-weight:700;text-transform:uppercase}
+.tag.auto{background:rgba(255,138,31,.15);color:var(--orange)}
+.ovr{font-family:var(--disp);font-weight:800;font-size:110px;line-height:.85;text-align:center}
+.tier{text-align:center;font-family:var(--disp);font-weight:700;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:18px;margin-top:6px}
 .res{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
 .res:last-child{border-bottom:0}
-.res .ic{width:26px;text-align:center}
-.res .sn{font-size:12px;color:var(--muted)}
-.res .fn{font-weight:700;font-size:14px}
-.res .v{margin-left:auto;font-weight:800;font-size:20px;font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.04em}
-.pop{opacity:0;animation:pop .4s ease forwards}
-@keyframes pop{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.res .ic{width:30px;height:30px;flex:none}
+.res .ic svg{width:30px;height:30px}
+.res .sn{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.res .fn{font-weight:700;font-size:16px}
+.res .v{margin-left:auto;font-family:var(--disp);font-weight:800;font-size:26px}
+.pop{opacity:0;animation:pop .35s ease forwards}
+@keyframes pop{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 .noanim .pop{animation:none;opacity:1}
-.podium .pl .pos{font-family:'Bebas Neue',Impact,sans-serif;font-size:26px;width:28px;text-align:center}
-.podium .pl.first{border-color:rgba(245,197,66,.6);background:linear-gradient(90deg,rgba(245,197,66,.12),#15151e)}
+.podium .pl .pos{font-family:var(--disp);font-weight:800;font-size:26px;width:30px;text-align:center}
+.podium .pl.first{border-color:var(--gold);background:linear-gradient(90deg,rgba(201,162,74,.16),#080808 70%)}
 .podium .score{text-align:right}
-.podium .score b{font-family:'Bebas Neue',Impact,sans-serif;font-size:28px;letter-spacing:.04em}
-.hl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.hl>div{background:#15151e;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px}
-.hl .k{font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:700;letter-spacing:.06em;margin-bottom:4px}
-details.other{background:#15151e;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
+.podium .score b{font-family:var(--disp);font-weight:800;font-size:30px}
+.hl{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hl>div{background:#080808;border:1px solid var(--line);border-radius:2px;padding:10px;font-size:14px;line-height:1.35}
+.hl .k{font-family:var(--disp);font-size:13px;text-transform:uppercase;color:var(--muted);font-weight:700;letter-spacing:.1em;margin-bottom:4px}
+details.other{background:#080808;border:1px solid var(--line);border-radius:2px;padding:10px 12px;margin-top:6px}
 details.other summary{cursor:pointer;font-weight:700;display:flex;justify-content:space-between}
-table.score{width:100%;border-collapse:collapse;font-size:14px}
-table.score td,table.score th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
-table.score th{color:var(--muted);font-size:12px;text-transform:uppercase}
+table.score{width:100%;border-collapse:collapse;font-size:15px}
+table.score td,table.score th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+table.score th{color:var(--muted);font-family:var(--disp);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
 table.score td.r,table.score th.r{text-align:right}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#262636;border:1px solid var(--line);padding:11px 16px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:.25s;z-index:50;max-width:90vw;text-align:center;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#fff;color:#000;padding:11px 16px;border-radius:2px;font-weight:700;font-size:14px;opacity:0;transition:.25s;z-index:50;max-width:90vw;text-align:center;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
-.overlay{position:fixed;inset:0;background:rgba(5,5,8,.82);display:grid;place-items:center;z-index:40;padding:20px}
-.overlay .card{max-width:420px;width:100%;text-align:center}
-.spinner{width:34px;height:34px;border:3px solid #333;border-top-color:var(--red2);border-radius:50%;animation:spin .8s linear infinite;margin:6px auto 12px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:40;padding:20px}
+.overlay .card{max-width:420px;width:100%;text-align:center;border-top:3px solid var(--red)}
+.spinner{width:32px;height:32px;border:3px solid #333;border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite;margin:6px auto 12px}
+@keyframes spin{to{transform:rotate(1turn)}}
 .center{text-align:center}
-.small{font-size:12px;color:var(--muted)}
-.opt{margin-top:10px;font-size:13px;color:#cfcfe0}
-.opt .res{padding:5px 0}
-.opt .res .v{font-size:17px}
+.small{font-size:13px;color:var(--muted)}
 a{color:var(--gold)}
-.pools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.pools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
 .pools .pchip:first-child{grid-column:1/-1}
-.pchip{display:flex;align-items:center;gap:6px;min-width:0;background:#0f0f16;border:1.5px solid var(--line);border-radius:10px;padding:9px 8px;font-size:13.5px;font-weight:700;cursor:pointer;user-select:none}
-.pchip input{width:18px;height:18px;accent-color:var(--red);flex:none}
-.pchip i{font-style:normal;flex:none;font-size:16px}
+.pchip{display:flex;align-items:center;gap:8px;min-width:0;background:#000;border:1px solid var(--line2);border-radius:2px;padding:10px;font-size:15px;font-weight:600;cursor:pointer;user-select:none}
+.pchip input{width:17px;height:17px;accent-color:var(--red);flex:none}
 .pchip span{flex:1;line-height:1.2}
-.pchip em{font-style:normal;font-size:12px;color:var(--muted);font-weight:600}
-.pchip.on{border-color:var(--red2);background:rgba(212,20,28,.12)}
+.pchip em{font-style:normal;font-size:13px;color:var(--muted);font-weight:600}
+.pchip.on{border-color:var(--red)}
 .pchip.ro{cursor:default}
 /* ===== fotos ===== */
-.flg{width:18px;height:13px;object-fit:cover;border-radius:2px;vertical-align:-1px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
-.fphoto{position:relative;height:250px;margin:-6px auto 4px;display:flex;align-items:flex-end;justify-content:center}
-.fphoto:before{content:"";position:absolute;left:50%;bottom:6px;width:200px;height:200px;transform:translateX(-50%);background:radial-gradient(circle,rgba(212,20,28,.45),transparent 68%);pointer-events:none}
-.fphoto img{position:relative;height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(0,0,0,.7))}
+.flg{width:20px;height:14px;object-fit:cover;vertical-align:-2px;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.fphoto{position:relative;height:250px;margin:-4px auto 6px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line)}
+.fphoto:before{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(0deg,rgba(210,10,10,.28),transparent);pointer-events:none}
+.fphoto img{position:relative;height:100%;width:auto;max-width:100%;object-fit:contain}
 .fphoto .fb{display:none}
-.fphoto:not(.hasph){height:auto}
+.fphoto:not(.hasph){height:auto;border:0}
 .fphoto:not(.hasph) .fb{display:grid}
 .fphoto:not(.hasph):before{display:none}
-.mface{position:relative;width:38px;height:38px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-weight:800;font-size:12px}
+.mface{position:relative;width:40px;height:40px;flex:none;border-radius:2px;overflow:hidden;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:15px}
 .mface img{position:absolute;width:250%;max-width:none;height:auto;left:50%;top:-3%;transform:translateX(-50%)}
-.mface.hasph{background:#20202c!important}
+.mface.hasph{background:#1a1a1a!important}
 .mface.hasph span{visibility:hidden}
-/* ===== tema octógono ===== */
-body{background:
-  radial-gradient(700px 420px at 50% -8%, rgba(212,20,28,.30), transparent 65%),
-  radial-gradient(520px 320px at 50% 110%, rgba(245,197,66,.08), transparent 60%),
-  repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 1px, transparent 1px 22px),
-  repeating-linear-gradient(-45deg, rgba(255,255,255,.035) 0 1px, transparent 1px 22px),
-  var(--bg);background-attachment:fixed}
-.poster{position:relative;text-align:center;padding:34px 10px 22px;margin-bottom:6px}
-.poster .oct{position:absolute;left:50%;top:50%;width:310px;height:310px;transform:translate(-50%,-50%);opacity:.22;pointer-events:none}
-.kicker{display:inline-block;background:var(--red);color:#fff;font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.22em;font-size:16px;padding:5px 14px 3px;transform:skewX(-12deg);box-shadow:4px 4px 0 #000}
-.poster h1{position:relative;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:72px;line-height:.86;margin:14px 0 8px;font-style:italic;transform:skewX(-6deg);text-shadow:0 5px 0 #000,0 0 36px rgba(212,20,28,.45)}
-.poster h1 span{color:var(--gold)}
-.tagline{position:relative;color:#c9c9d6;font-size:11px;letter-spacing:.32em;text-transform:uppercase;font-weight:800}
-.label{font-family:'Bebas Neue',Impact,sans-serif;font-size:17px;letter-spacing:.14em;font-weight:400;color:#c7c7d6}
-.card{border-top:3px solid var(--red)}
-.card.gold{border-top-color:var(--gold)}
-.clock{font-family:'Bebas Neue',Impact,sans-serif;font-size:22px;letter-spacing:.06em;background:#000;border:1px solid #3a0c0f;color:#fff;padding:3px 12px 1px;border-radius:8px;min-width:64px;text-align:center}
-.clock.hurry{color:var(--red2);animation:blink .5s steps(2) infinite}
+/* ===== cabeçalho / pôster ===== */
+.poster{position:relative;text-align:center;padding:30px 10px 18px;margin-bottom:4px}
+.poster .oct{position:absolute;left:50%;top:50%;width:300px;height:300px;transform:translate(-50%,-50%);opacity:.18;pointer-events:none}
+.kicker{display:inline-block;background:var(--red);color:#fff;font-family:var(--disp);font-weight:700;letter-spacing:.24em;font-size:15px;padding:4px 12px 3px;text-transform:uppercase}
+.poster h1{position:relative;font-family:var(--disp);font-weight:800;font-style:italic;font-size:min(84px,22vw);line-height:.84;margin:14px 0 10px;text-transform:uppercase;letter-spacing:-.01em}
+.poster h1 span{color:var(--red2)}
+.tagline{position:relative;color:#aaa;font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-weight:600}
+.clock{font-family:var(--disp);font-weight:700;font-size:24px;letter-spacing:.04em;background:#000;border:1px solid var(--line2);color:#fff;padding:2px 12px;border-radius:2px;min-width:66px;text-align:center;font-variant-numeric:tabular-nums}
+.clock.hurry{color:var(--red2);border-color:var(--red);animation:blink .5s steps(2) infinite}
 @keyframes blink{50%{opacity:.55}}
-.roundchip{font-family:'Bebas Neue',Impact,sans-serif;font-size:20px;letter-spacing:.08em;background:var(--red);padding:4px 12px 2px;transform:skewX(-10deg);box-shadow:3px 3px 0 #000}
-.pl.cr{border-left:4px solid var(--red2)}
-.pl.cb{border-left:4px solid #3b7bff}
-.tape-h{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.25em;font-size:15px;color:var(--gold);margin-bottom:12px}
-.tape{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
-.tape div{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;padding:7px 4px}
-.tape span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700}
-.tape b{font-size:13px}
-.fname{font-style:italic;transform:skewX(-5deg);text-shadow:0 3px 0 #000}
+.roundchip{font-family:var(--disp);font-weight:800;font-size:20px;letter-spacing:.06em;background:var(--red);padding:3px 12px;border-radius:2px}
+.pl.cr{border-left:3px solid var(--red)}
+.pl.cb{border-left:3px solid var(--blue)}
+.tape-h{font-family:var(--disp);font-weight:700;letter-spacing:.24em;font-size:14px;color:var(--muted);margin-bottom:10px;text-transform:uppercase}
+.tape{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:14px}
+.tape div{padding:8px 4px}
+.tape div+div{border-left:1px solid var(--line)}
+.tape span{display:block;font-family:var(--disp);font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:700}
+.tape b{font-size:15px;font-weight:700}
 #splash{position:fixed;inset:0;z-index:45;pointer-events:none;display:grid;place-items:center}
-#splash .bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(120,8,14,.55),rgba(0,0,0,.8));animation:splbg 1.25s ease forwards}
+#splash .bg{position:absolute;inset:0;background:rgba(0,0,0,.86);animation:splbg 1.25s ease forwards}
 #splash .in{position:relative;text-align:center;animation:spl 1.25s cubic-bezier(.2,1.2,.3,1) forwards}
-#splash .big{font-family:'Bebas Neue',Impact,sans-serif;font-size:min(104px,19vw);white-space:nowrap;font-style:italic;line-height:.88;color:#fff;transform:skewX(-6deg);text-shadow:0 6px 0 #000,0 0 50px rgba(212,20,28,.8)}
-#splash .sm{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.2em;color:var(--gold);font-size:min(24px,5vw);white-space:nowrap;margin-top:6px}
+#splash .big{font-family:var(--disp);font-weight:800;font-style:italic;font-size:min(112px,21vw);white-space:nowrap;line-height:.86;color:#fff;text-transform:uppercase}
+#splash .sm{display:inline-block;font-family:var(--disp);font-weight:700;letter-spacing:.2em;background:var(--red);color:#fff;font-size:min(22px,5vw);white-space:nowrap;margin-top:10px;padding:3px 12px}
 #splash.long .bg,#splash.long .in{animation-duration:1.9s}
-@keyframes spl{0%{opacity:0;transform:scale(1.7)}14%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(1.03)}100%{opacity:0;transform:scale(.92)}}
+@keyframes spl{0%{opacity:0;transform:scale(1.5)}14%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(1.02)}100%{opacity:0;transform:scale(.95)}}
 @keyframes splbg{0%{opacity:0}12%{opacity:1}80%{opacity:1}100%{opacity:0}}
-.champ{text-align:center;background:radial-gradient(400px 220px at 50% 40%,rgba(245,197,66,.16),transparent 70%),linear-gradient(180deg,var(--card),#161620)}
-.champname{font-size:46px;line-height:1;margin-top:6px;font-style:italic;transform:skewX(-5deg);color:#fff;text-shadow:0 4px 0 #000}
-.belt{display:block;margin:10px auto 0;max-width:100%;filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))}
-.bonus{border-color:rgba(245,197,66,.35)!important}
+.champ{text-align:center;background:linear-gradient(180deg,rgba(201,162,74,.12),var(--panel) 70%)}
+.champname{font-family:var(--disp);font-weight:800;font-style:italic;font-size:50px;line-height:1;margin-top:6px;text-transform:uppercase}
+.belt{display:block;margin:10px auto 0;max-width:100%}
+.bonus{border-color:rgba(201,162,74,.5)!important}
+.sico{display:inline-block;flex:none;color:var(--gold)}
+.res .ic{color:var(--gold)}
+.slot.sel .sico{color:#fff}
+.sico svg{width:100%;height:100%;display:block}
+.btnsk{display:inline-flex;align-items:center;gap:8px}
+.btnsk .sico{width:22px;height:22px}
+.credit{font-size:12px;color:#666;text-align:center;margin-top:10px}
 </style>
 </head>
 <body>
@@ -210,119 +210,172 @@ body{background:
    -------------------------------------------------------------------------
    Para editar os lutadores, mexa só na lista FIGHTERS logo abaixo.
    Formato de cada linha:
-   [nome, apelido, país (sigla de 2 letras), categoria, sexo (M/F), era (L = lenda / A = atual),
-    [Trocação, Chutes, Wrestling, Jiu-jitsu, Cardio, Queixo, Poder de nocaute, QI de luta]]
-   As notas vão de 1 a 99 e representam o auge da carreira. São estimativas, não notas oficiais.
+   [nome, apelido, país (sigla), categoria, sexo (M/F), era (L = lenda / A = atual),
+    [Trocação, Poder de nocaute, Wrestling, Jiu-jitsu, Cardio, QI de luta, Queixo, Velocidade]]
+   Notas: as mesmas do jogo "Build the Perfect MMA Fighter" do Home of Fight (homeoffight.com).
+   As linhas marcadas como "fora da lista do Home of Fight" são lutadores que não existem lá:
+   as notas deles foram convertidas para a mesma escala.
    ========================================================================= */
 const SKILLS = [
-  {n:'Trocação',         i:'🥊'},
-  {n:'Chutes',           i:'🦵'},
-  {n:'Wrestling',        i:'🤼'},
-  {n:'Jiu-jitsu',        i:'🥋'},
-  {n:'Cardio',           i:'🫁'},
-  {n:'Queixo',           i:'🧱'},
-  {n:'Poder de nocaute', i:'💥'},
-  {n:'QI de luta',       i:'🧠'},
+  {n:'Trocação'}, {n:'Poder de nocaute'}, {n:'Wrestling'}, {n:'Jiu-jitsu'},
+  {n:'Cardio'}, {n:'QI de luta'}, {n:'Queixo'}, {n:'Velocidade'},
 ];
+// figuras das habilidades (SVG, mesma ordem de SKILLS)
+const SVG_ATTR = 'viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
+const SICON = [
+  // trocação: luva de boxe
+  `<svg ${SVG_ATTR}><path d="M16 31V18c0-6 4-10 10-10h4c6 0 9 4 9 10v4c0 5-3 9-8 9z" fill="currentColor" fill-opacity=".18"/><path d="M16 21c-3 0-5 2-5 4.5S13 30 16 30"/><path d="M22 18c3-1 7-1 10 1"/><rect x="15" y="31" width="18" height="9" rx="1.5"/><path d="M24 31v9"/></svg>`,
+  // poder: impacto
+  `<svg ${SVG_ATTR}><path d="M24 4l4.5 10 10-5.5-3.5 11 10 4.5-10 4.5 3.5 11-10-5.5L24 44l-4.5-10-10 5.5 3.5-11-10-4.5 10-4.5-3.5-11 10 5.5z" fill="currentColor" fill-opacity=".18"/><circle cx="24" cy="24" r="6"/></svg>`,
+  // wrestling: dois lutadores agarrados
+  `<svg ${SVG_ATTR}><circle cx="14" cy="10" r="4" fill="currentColor" fill-opacity=".18"/><circle cx="34" cy="10" r="4" fill="currentColor" fill-opacity=".18"/><path d="M14 15l6 11-4 15"/><path d="M34 15l-6 11 4 15"/><path d="M15 19l17 7M33 19l-17 7"/><path d="M20 26h8"/></svg>`,
+  // jiu-jitsu: nó da faixa
+  `<svg ${SVG_ATTR}><path d="M4 17h40v8H4z" fill="currentColor" fill-opacity=".18"/><rect x="18.5" y="13.5" width="11" height="15" rx="1.5" fill="currentColor" fill-opacity=".35"/><path d="M21 28.5L15 43l5 1.5 4-13"/><path d="M27 28.5L33 43l-5 1.5-4-13"/><path d="M16.5 38.5l4.5 1.5M31.5 38.5L27 40"/></svg>`,
+  // cardio: coração com batimento
+  `<svg ${SVG_ATTR}><path d="M24 41S6 30.5 6 18.5A9 9 0 0 1 24 15a9 9 0 0 1 18 3.5C42 30.5 24 41 24 41z" fill="currentColor" fill-opacity=".18"/><path d="M9 24h8l3-6 4.5 12 3-6H39"/></svg>`,
+  // QI de luta: cabeça com engrenagem
+  `<svg ${SVG_ATTR}><path d="M29 43v-6h4a3 3 0 0 0 3-3v-5l3.5-1.5L36 21c0-9-6.5-15-15-15S7 12 7 21c0 5.5 2.5 9.5 6 12v10" fill="currentColor" fill-opacity=".18"/><circle cx="21" cy="20" r="4"/><path d="M21 11.5v3M21 25.5v3M12.5 20h3M26.5 20h3M15 14l2 2M25 24l2 2M27 14l-2 2M17 24l-2 2"/></svg>`,
+  // queixo: escudo
+  `<svg ${SVG_ATTR}><path d="M24 4l16 6v12c0 10-7 17.5-16 22C15 39.5 8 32 8 22V10z" fill="currentColor" fill-opacity=".18"/><path d="M24 4v40" opacity=".6"/><path d="M16 21l5 5 10-10"/></svg>`,
+  // velocidade: raio
+  `<svg ${SVG_ATTR}><path d="M29 4L13 27h11l-4 17 17-24H26z" fill="currentColor" fill-opacity=".18"/><path d="M3 16h6M2 24h6M4 32h5"/></svg>`,
+];
+const ico = s => `<span class="sico">${SICON[s]}</span>`;
+const UI_ICON = {
+  sound:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>`,
+  mute:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>`,
+  exit:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg>`,
+};
 
 const FIGHTERS = [
-  ["Anderson Silva","Spider","BR","Médio","M","L",[95,92,70,82,80,80,90,95]],
-  ["Georges St-Pierre","Rush","CA","Meio-médio","M","L",[86,85,97,86,92,85,74,96]],
-  ["Jon Jones","Bones","US","Meio-pesado","M","L",[88,90,94,85,93,93,82,98]],
-  ["Khabib Nurmagomedov","The Eagle","RU","Leve","M","L",[80,68,99,90,96,90,72,92]],
-  ["José Aldo","Junior","BR","Pena","M","L",[90,95,72,85,82,88,86,92]],
-  ["Demetrious Johnson","Mighty Mouse","US","Mosca","M","L",[86,80,92,92,98,85,65,97]],
-  ["Daniel Cormier","DC","US","Pesado","M","L",[84,65,96,80,86,90,80,90]],
-  ["Stipe Miocic","","US","Pesado","M","L",[88,72,86,72,90,88,88,88]],
-  ["Cain Velasquez","","US","Pesado","M","L",[85,75,93,75,97,82,85,86]],
-  ["Conor McGregor","The Notorious","IE","Leve","M","L",[93,86,62,64,66,80,94,84]],
-  ["Nate Diaz","","US","Meio-médio","M","L",[86,62,60,85,94,92,64,74]],
-  ["Nick Diaz","","US","Meio-médio","M","L",[87,58,62,84,95,90,62,76]],
-  ["Lyoto Machida","The Dragon","BR","Meio-pesado","M","L",[84,90,78,82,80,78,82,94]],
-  ["Maurício Shogun","","BR","Meio-pesado","M","L",[84,90,65,78,74,88,88,76]],
-  ["Wanderlei Silva","The Axe Murderer","BR","Meio-pesado","M","L",[86,84,55,68,74,80,92,64]],
-  ["Vitor Belfort","The Phenom","BR","Médio","M","L",[90,84,60,74,62,74,96,72]],
-  ["Junior dos Santos","Cigano","BR","Pesado","M","L",[92,62,66,68,76,84,94,78]],
-  ["Rodrigo Minotauro","Big Nog","BR","Pesado","M","L",[74,58,66,97,80,92,66,80]],
-  ["Royce Gracie","","BR","Peso aberto","M","L",[50,52,62,99,84,76,50,82]],
-  ["Chuck Liddell","The Iceman","US","Meio-pesado","M","L",[88,78,82,58,74,86,94,74]],
-  ["Randy Couture","The Natural","US","Pesado","M","L",[76,62,92,76,88,84,72,90]],
-  ["Matt Hughes","","US","Meio-médio","M","L",[70,58,94,80,86,80,74,82]],
-  ["BJ Penn","The Prodigy","US","Leve","M","L",[86,62,74,96,62,92,80,86]],
-  ["Frankie Edgar","The Answer","US","Leve","M","L",[84,68,88,76,96,90,64,90]],
-  ["Dominick Cruz","The Dominator","US","Galo","M","L",[84,76,84,72,92,80,60,96]],
-  ["Renan Barão","","BR","Galo","M","L",[84,80,80,88,86,84,78,84]],
-  ["Henry Cejudo","Triple C","US","Mosca","M","L",[80,70,95,72,86,78,68,86]],
-  ["Rafael dos Anjos","RDA","BR","Leve","M","L",[84,84,74,84,86,84,72,82]],
-  ["Fabrício Werdum","Vai Cavalo","BR","Pesado","M","L",[74,72,66,97,78,80,68,84]],
-  ["Tony Ferguson","El Cucuy","US","Leve","M","L",[84,80,74,88,98,90,76,74]],
-  ["Kamaru Usman","The Nigerian Nightmare","NG","Meio-médio","M","L",[84,62,95,74,94,90,80,90]],
-  ["Robbie Lawler","Ruthless","US","Meio-médio","M","L",[88,76,74,66,82,92,90,72]],
-  ["Donald Cerrone","Cowboy","US","Leve","M","L",[82,90,66,86,82,76,82,70]],
-  ["Michael Bisping","The Count","GB","Médio","M","L",[84,78,72,72,90,86,70,82]],
-  ["Benson Henderson","Smooth","US","Leve","M","L",[80,82,84,82,94,88,64,84]],
-  ["Ronaldo Jacaré","","BR","Médio","M","L",[76,64,84,97,80,84,80,82]],
-  ["Yoel Romero","Soldier of God","CU","Médio","M","L",[82,70,95,68,66,90,94,78]],
-  ["Brock Lesnar","","US","Pesado","M","L",[70,50,90,58,62,72,90,62]],
-  ["Mark Hunt","Super Samoan","NZ","Pesado","M","L",[88,52,62,60,64,99,96,70]],
-  ["Mirko Cro Cop","","HR","Pesado","M","L",[78,95,72,62,72,78,92,74]],
-  ["Jorge Masvidal","Gamebred","US","Meio-médio","M","L",[88,78,72,72,82,86,86,80]],
-  ["Stephen Thompson","Wonderboy","US","Meio-médio","M","L",[86,95,62,62,84,80,80,90]],
-  ["Edson Barboza","","BR","Leve","M","L",[84,97,58,62,80,78,90,76]],
-  ["Glover Teixeira","","BR","Meio-pesado","M","L",[82,64,82,90,82,84,86,84]],
-  ["Cody Garbrandt","No Love","US","Galo","M","L",[88,70,72,62,74,68,90,72]],
-  ["Francis Ngannou","The Predator","CM","Pesado","M","A",[86,58,74,62,64,92,99,76]],
-  ["Max Holloway","Blessed","US","Pena","M","A",[97,84,72,74,99,98,82,94]],
-  ["Dustin Poirier","The Diamond","US","Leve","M","A",[92,74,72,84,90,90,88,86]],
-  ["Justin Gaethje","The Highlight","US","Leve","M","A",[90,92,82,58,84,82,93,72]],
-  ["Charles Oliveira","Do Bronx","BR","Leve","M","A",[82,88,74,99,86,76,82,82]],
-  ["Israel Adesanya","The Last Stylebender","NZ","Médio","M","A",[94,92,62,62,82,84,84,94]],
-  ["Alexander Volkanovski","The Great","AU","Pena","M","A",[92,84,86,78,94,80,78,96]],
-  ["Islam Makhachev","","RU","Leve","M","A",[84,82,96,94,90,86,76,94]],
-  ["Alex Pereira","Poatan","BR","Meio-pesado","M","A",[90,94,58,62,76,84,99,82]],
-  ["Leon Edwards","Rocky","GB","Meio-médio","M","A",[84,90,74,76,86,84,76,86]],
-  ["Sean O'Malley","Suga","US","Galo","M","A",[92,86,58,62,78,74,86,86]],
-  ["Merab Dvalishvili","The Machine","GE","Galo","M","A",[72,64,97,74,99,92,58,86]],
-  ["Ilia Topuria","El Matador","ES","Pena","M","A",[95,74,82,88,84,90,96,90]],
-  ["Tom Aspinall","","GB","Pesado","M","A",[90,82,82,88,78,84,92,88]],
-  ["Dricus du Plessis","Stillknocks","ZA","Médio","M","A",[80,74,84,78,90,92,82,78]],
-  ["Khamzat Chimaev","Borz","AE","Médio","M","A",[80,66,96,86,74,82,86,80]],
-  ["Belal Muhammad","Remember the Name","US","Meio-médio","M","A",[80,68,88,74,94,90,62,86]],
-  ["Jiří Procházka","BJP","CZ","Meio-pesado","M","A",[86,86,66,72,80,72,92,70]],
-  ["Magomed Ankalaev","","RU","Meio-pesado","M","A",[86,82,82,74,82,88,84,88]],
-  ["Alexandre Pantoja","The Cannibal","BR","Mosca","M","A",[82,72,82,92,92,86,72,86]],
-  ["Paulo Costa","Borrachinha","BR","Médio","M","A",[86,82,62,62,68,92,88,68]],
-  ["Deiveson Figueiredo","Deus da Guerra","BR","Mosca","M","A",[84,78,76,86,80,82,90,78]],
-  ["Jamahal Hill","Sweet Dreams","US","Meio-pesado","M","A",[86,76,62,58,76,72,90,74]],
-  ["Sean Strickland","Tarzan","US","Médio","M","A",[86,74,74,66,90,84,64,82]],
-  ["Arman Tsarukyan","Ahalkalakets","AM","Leve","M","A",[84,80,92,84,90,84,78,86]],
-  ["Ciryl Gane","Bon Gamin","FR","Pesado","M","A",[90,90,64,72,84,80,82,88]],
-  ["Bo Nickal","","US","Médio","M","A",[74,64,97,90,82,76,80,78]],
-  ["Diego Lopes","","BR","Pena","M","A",[84,78,70,90,82,86,86,78]],
-  ["Gilbert Burns","Durinho","BR","Meio-médio","M","A",[82,70,80,94,80,82,82,80]],
-  ["Petr Yan","No Mercy","RU","Galo","M","A",[92,82,84,76,90,88,82,90]],
-  ["Aljamain Sterling","Funk Master","US","Galo","M","A",[76,78,88,92,90,80,58,86]],
-  ["Ronda Rousey","Rowdy","US","Galo","F","L",[62,52,88,96,72,60,62,70]],
-  ["Cris Cyborg","","BR","Pena","F","L",[90,82,72,74,82,92,94,76]],
-  ["Amanda Nunes","Leoa","BR","Galo","F","L",[92,86,82,84,82,86,95,88]],
-  ["Joanna Jędrzejczyk","","PL","Palha","F","L",[92,88,60,62,94,86,66,84]],
-  ["Holly Holm","The Preacher's Daughter","US","Galo","F","L",[86,92,70,70,84,82,82,86]],
-  ["Miesha Tate","Cupcake","US","Galo","F","L",[72,60,86,82,86,80,62,76]],
-  ["Carla Esparza","Cookie Monster","US","Palha","F","L",[64,58,90,76,86,80,52,76]],
-  ["Germaine de Randamie","The Iron Lady","NL","Pena","F","L",[88,86,58,62,80,84,84,82]],
-  ["Cat Zingano","Alpha","US","Galo","F","L",[78,70,82,74,84,82,76,74]],
-  ["Cláudia Gadelha","","BR","Palha","F","L",[78,66,88,84,74,82,70,78]],
-  ["Valentina Shevchenko","Bullet","KG","Mosca","F","A",[90,94,82,86,92,88,78,97]],
-  ["Zhang Weili","Magnum","CN","Palha","F","A",[90,84,84,78,88,86,86,86]],
-  ["Rose Namajunas","Thug","US","Palha","F","A",[86,84,72,82,86,72,70,88]],
-  ["Julianna Peña","The Venezuelan Vixen","US","Galo","F","A",[74,60,78,80,82,86,66,72]],
-  ["Kayla Harrison","","US","Galo","F","A",[70,60,95,88,82,82,76,84]],
-  ["Mackenzie Dern","","US","Palha","F","A",[62,56,64,98,78,80,58,70]],
-  ["Jéssica Andrade","Bate Estaca","BR","Palha","F","A",[86,62,80,72,86,86,90,72]],
-  ["Alexa Grasso","","MX","Mosca","F","A",[86,78,66,78,84,82,74,84]],
-  ["Tatiana Suarez","","US","Palha","F","A",[72,62,94,84,88,84,66,80]],
-  ["Raquel Pennington","Rocky","US","Galo","F","A",[80,66,74,70,86,84,62,80]],
-  ["Manon Fiorot","The Beast","FR","Mosca","F","A",[84,84,72,68,88,84,74,86]],
+  ["Jon Jones","Bones","us","Pesado","M","L",[97,92,100,96,99,100,100,91]],
+  ["Demetrious Johnson","Mighty Mouse","us","Mosca","M","L",[99,83,95,96,98,100,93,100]],
+  ["Fedor Emelianenko","The Last Emperor","ru","Pesado","M","L",[90,92,95,94,95,94,94,100]],
+  ["Georges St-Pierre","Rush","ca","Meio-médio","M","L",[94,83,100,96,95,100,90,92]],
+  ["Khabib Nurmagomedov","The Eagle","ru","Leve","M","L",[75,82,100,100,100,97,96,93]],
+  ["Alexander Volkanovski","The Great","au","Pena","M","A",[100,86,91,86,99,99,88,91]],
+  ["Islam Makhachev","","ru","Meio-médio","M","A",[90,84,100,100,91,96,88,90]],
+  ["Alexandre Pantoja","The Cannibal","br","Mosca","M","A",[90,87,92,96,93,90,100,90]],
+  ["Tom Aspinall","","gb-eng","Pesado","M","A",[92,99,91,92,86,89,89,100]],
+  ["José Aldo","Junior","br","Pena","M","L",[98,90,89,88,90,90,94,99]],
+  ["Cain Velasquez","","us","Pesado","M","L",[92,92,95,85,94,92,92,93]],
+  ["Ilia Topuria","El Matador","ge","Leve","M","A",[95,98,90,90,89,90,90,93]],
+  ["BJ Penn","The Prodigy","us","Leve","M","L",[92,85,92,98,90,93,95,90]],
+  ["Arman Tsarukyan","Ahalkalakets","am","Leve","M","A",[89,92,98,92,97,89,88,90]],
+  ["Petr Yan","No Mercy","ru","Galo","M","A",[98,80,93,90,92,95,95,90]],
+  ["Chuck Liddell","The Iceman","us","Meio-pesado","M","L",[95,96,90,80,92,92,97,90]],
+  ["Daniel Cormier","DC","us","Pesado","M","L",[84,90,100,90,92,92,94,90]],
+  ["Kamaru Usman","Nigerian Nightmare","ng","Médio","M","L",[89,92,98,80,96,95,94,88]],
+  ["Diego Lopes","","br","Leve","M","A",[90,91,89,95,90,82,97,95]],
+  ["Tony Ferguson","El Cucuy","us","Leve","M","L",[88,89,84,92,98,89,99,89]],
+  ["Joshua Van","The Fearless","mm","Mosca","M","A",[95,93,83,81,96,92,91,95]],
+  ["Khamzat Chimaev","Borz","ae","Médio","M","A",[85,90,100,96,84,87,90,93]],
+  ["Rampage Jackson","Rampage","us","Meio-pesado","M","L",[92,100,90,80,90,90,91,92]],
+  ["Charles Oliveira","Do Bronx","br","Leve","M","A",[91,94,92,100,91,83,84,90]],
+  ["Brandon Moreno","The Assassin Baby","mx","Mosca","M","A",[88,86,89,91,92,85,97,97]],
+  ["Stipe Miocic","","us","Pesado","M","L",[93,90,88,78,95,93,92,92]],
+  ["Ian Machado Garry","The Future","ie","Meio-médio","M","A",[97,88,86,84,90,91,91,95]],
+  ["Shavkat Rakhmonov","Nomad","kz","Meio-médio","M","A",[90,91,92,89,91,88,95,86]],
+  ["Jean Silva","Lord","br","Pena","M","A",[94,94,85,89,88,89,90,92]],
+  ["Nate Diaz","","us","Meio-médio","M","L",[89,83,78,95,100,86,100,90]],
+  ["Anderson Silva","The Spider","br","Médio","M","L",[100,93,73,80,92,95,90,97]],
+  ["Song Yadong","Kung Fu Kid","cn","Galo","M","A",[90,94,88,84,88,89,95,92]],
+  ["Justin Gaethje","The Highlight","us","Leve","M","A",[97,95,89,70,91,91,95,92]],
+  ["Merab Dvalishvili","The Machine","ge","Galo","M","A",[79,76,98,87,100,87,100,93]],
+  ["Junior dos Santos","Cigano","br","Pesado","M","L",[94,95,83,85,90,88,90,93]],
+  ["Dricus du Plessis","Stillknocks","za","Médio","M","A",[93,92,84,84,93,91,92,89]],
+  ["Frankie Edgar","The Answer","us","Leve","M","L",[88,80,92,87,96,90,95,91]],
+  ["Ciryl Gane","Bon Gamin","fr","Pesado","M","A",[100,94,77,74,90,90,90,100]],
+  ["Mirko Cro Cop","","hr","Pesado","M","L",[99,96,75,70,92,94,90,97]],
+  ["Paddy Pimblett","The Baddy","gb-eng","Leve","M","A",[82,84,88,95,87,89,97,90]],
+  ["Magomed Ankalaev","","ru","Meio-pesado","M","A",[93,89,90,83,90,90,87,90]],
+  ["Robert Whittaker","The Reaper","au","Meio-pesado","M","A",[94,87,88,87,90,90,81,95]],
+  ["Nassourdine Imavov","The Sniper","fr","Médio","M","A",[93,86,86,83,89,89,90,95]],
+  ["Sean Strickland","Tarzan","us","Médio","M","A",[92,80,90,80,98,92,90,89]],
+  ["Umar Nurmagomedov","","ru","Galo","M","A",[89,81,94,89,89,88,88,91]],
+  ["Dustin Poirier","The Diamond","us","Leve","M","L",[94,91,82,82,92,89,90,89]],
+  ["Curtis Blaydes","Razor","us","Pesado","M","A",[85,90,94,80,89,88,94,88]],
+  ["Donald Cerrone","Cowboy","us","Leve","M","L",[91,89,88,89,90,86,86,89]],
+  ["Max Holloway","Blessed","us","Leve","M","A",[95,85,70,75,100,87,99,96]],
+  ["Patrício Pitbull","Pitbull","br","Pena","M","A",[88,90,85,89,90,89,88,87]],
+  ["Marlon Vera","","ec","Galo","M","A",[87,89,83,84,94,81,100,80]],
+  ["Jiří Procházka","BJP","cz","Meio-pesado","M","A",[90,94,82,80,94,79,84,92]],
+  ["Sean Brady","","us","Meio-médio","M","A",[78,75,92,98,90,87,82,92]],
+  ["Carlos Prates","The Nightmare","br","Meio-médio","M","A",[96,99,73,75,84,87,90,90]],
+  ["Anthony Hernandez","Fluffy","us","Médio","M","A",[76,74,91,92,98,88,85,89]],
+  ["Aljamain Sterling","Funk Master","us","Pena","M","A",[80,72,97,97,91,89,81,85]],
+  ["Belal Muhammad","Remember The Name","us","Meio-médio","M","A",[78,74,91,84,96,88,94,86]],
+  ["Conor McGregor","The Notorious","ie","Meio-médio","M","L",[98,96,70,70,75,93,92,96]],
+  ["Jack Della Maddalena","","au","Meio-médio","M","A",[91,89,75,76,90,89,90,90]],
+  ["Israel Adesanya","The Last Stylebender","ng","Médio","M","L",[99,80,68,65,94,96,90,97]],
+  ["Brian Ortega","T-City","us","Leve","M","A",[80,78,83,97,91,81,93,83]],
+  ["Bo Nickal","","us","Médio","M","A",[78,84,100,84,85,83,82,90]],
+  ["Leon Edwards","Rocky","gb-eng","Meio-médio","M","A",[92,83,83,79,90,84,85,89]],
+  ["Benoit Saint Denis","God of War","fr","Leve","M","A",[82,87,90,90,88,75,88,85]],
+  ["Maurício Ruffy","","br","Leve","M","A",[97,91,73,72,85,87,85,94]],
+  ["Kevin Holland","Trailblazer","us","Meio-médio","M","A",[87,89,75,82,84,80,97,90]],
+  ["Paulo Costa","Borrachinha","br","Meio-pesado","M","A",[90,90,82,80,85,80,86,90]],
+  ["Sean O'Malley","Suga","us","Galo","M","A",[96,94,60,65,86,91,91,98]],
+  ["Francis Ngannou","The Predator","cm","Pesado","M","A",[85,100,79,72,73,84,95,92]],
+  ["Alex Pereira","Poatan","br","Pesado","M","A",[98,99,60,55,90,93,93,92]],
+  ["Rafael Fiziev","Ataman","az","Leve","M","A",[92,85,75,72,87,82,89,97]],
+  ["Mateusz Gamrot","Gamer","pl","Leve","M","A",[73,70,93,90,91,85,86,89]],
+  ["Jamahal Hill","Sweet Dreams","us","Meio-pesado","M","A",[87,90,80,75,82,83,80,80]],
+  ["Kelvin Gastelum","","us","Médio","M","A",[76,83,82,68,91,70,100,82]],
+  ["Michael Chandler","Iron","us","Leve","M","A",[80,91,87,70,80,78,73,90]],
+  ["Henry Cejudo","Triple C","us","Galo","M","L",[90,89,100,94,95,94,95,92]],
+  ["Pedro Munhoz","The Young Punisher","br","Galo","M","A",[85,87,87,84,88,80,100,88]],
+  ["Movsar Evloev","","ru","Pena","M","A",[83,80,98,94,99,88,94,90]],
+  ["Alexander Volkov","Drago","ru","Pesado","M","A",[91,89,83,80,88,88,87,87]],
+  ["Valentina Shevchenko","Bullet","kg","Mosca","F","A",[100,89,99,93,100,100,88,97]],
+  ["Amanda Nunes","Leoa","br","Galo","F","A",[98,100,94,94,93,98,92,93]],
+  ["Zhang Weili","Magnum","cn","Mosca","F","A",[97,97,95,88,98,95,89,100]],
+  ["Alexa Grasso","","mx","Mosca","F","A",[98,94,90,90,97,92,100,97]],
+  ["Rose Namajunas","Thug","us","Mosca","F","A",[98,91,89,90,96,93,90,95]],
+  ["Dakota Ditcheva","","gb-eng","Mosca","F","A",[100,99,85,83,91,92,92,97]],
+  ["Joanna Jędrzejczyk","","pl","Palha","F","L",[100,87,80,75,100,96,91,100]],
+  ["Liz Carmouche","","us","Mosca","F","L",[94,91,88,89,90,90,97,90]],
+  ["Fatima Kline","The Archangel","us","Palha","F","A",[91,93,90,89,90,90,90,89]],
+  ["Kayla Harrison","","us","Galo","F","A",[80,86,100,100,88,94,92,82]],
+  ["Natália Silva","","br","Mosca","F","A",[96,88,80,80,94,93,92,97]],
+  ["Manon Fiorot","The Beast","fr","Mosca","F","A",[95,95,86,77,93,92,87,89]],
+  ["Ronda Rousey","Rowdy","us","Galo","F","L",[77,88,100,100,90,89,80,88]],
+  ["Holly Holm","The Preacher's Daughter","us","Galo","F","L",[99,95,80,79,93,90,88,85]],
+  ["Tatiana Suarez","","us","Palha","F","A",[73,78,100,97,89,90,100,82]],
+  ["Cris Cyborg","","br","Pena","F","L",[95,100,87,80,94,84,83,84]],
+  ["Michelle Waterson","The Karate Hottie","us","Palha","F","L",[92,78,78,80,91,94,90,100]],
+  ["Jéssica Andrade","Bate Estaca","br","Palha","F","A",[89,100,82,88,87,82,85,90]],
+  ["Erin Blanchfield","Cold Blooded","us","Mosca","F","A",[84,70,94,97,89,88,92,85]],
+  ["Wang Cong","The Joker","cn","Mosca","F","A",[89,90,80,83,88,87,88,93]],
+  ["Miesha Tate","Cupcake","us","Galo","F","A",[79,81,94,90,92,90,88,82]],
+  ["Tecia Torres","The Tiny Tornado","us","Palha","F","A",[85,74,79,83,92,82,95,100]],
+  ["Angela Hill","Overkill","us","Palha","F","A",[84,70,80,80,98,83,100,94]],
+  ["Alexia Thainara","Burguesinha","br","Palha","F","A",[81,73,91,96,85,85,87,89]],
+  ["Maycee Barber","The Future","us","Mosca","F","A",[83,90,85,84,90,84,84,86]],
+  ["Mackenzie Dern","","us","Palha","F","A",[77,73,98,100,94,88,87,83]],
+  ["Virna Jandiroba","Carcará","br","Palha","F","A",[78,68,88,94,90,90,92,78]],
+  ["Raquel Pennington","Rocky","us","Galo","F","A",[76,82,80,74,95,85,100,83]],
+  ["Amanda Ribas","","br","Palha","F","A",[84,70,88,90,88,81,82,85]],
+  ["Carla Esparza","Cookie Monster","us","Palha","F","L",[72,60,96,90,92,86,87,84]],
+  ["Tabatha Ricci","Baby Shark","br","Palha","F","A",[77,73,84,84,89,81,86,86]],
+  ["Julianna Peña","The Venezuelan Vixen","us","Galo","F","A",[75,70,85,89,88,75,97,80]],
+  ["Yan Xiaonan","","cn","Palha","F","A",[90,84,82,80,90,88,82,88]],
+  ["Amanda Lemos","","br","Palha","F","A",[87,94,78,88,82,82,85,85]],
+  ["Tracy Cortez","","us","Mosca","F","A",[87,84,82,75,83,83,90,86]],
+  ["Karine Silva","Killer","br","Mosca","F","A",[82,85,84,90,82,82,82,82]],
+  ["Casey O'Neil","King","gb-sct","Mosca","F","A",[88,90,87,88,86,83,82,84]],
+  ["Gina Carano","Conviction","us","Pena","F","L",[82,81,75,73,78,80,81,80]],
+  ["Lyoto Machida","The Dragon","br","Meio-pesado","M","L",[90,90,87,91,88,98,87,95]],  // fora da lista do Home of Fight: notas convertidas
+  ["Maurício Shogun","","br","Meio-pesado","M","L",[89,98,78,84,84,83,95,95]],  // fora da lista do Home of Fight: notas convertidas
+  ["Rodrigo Minotauro","Big Nog","br","Pesado","M","L",[77,79,74,100,88,87,98,81]],  // fora da lista do Home of Fight: notas convertidas
+  ["Dominick Cruz","The Dominator","us","Galo","M","L",[89,79,97,77,98,99,89,91]],  // fora da lista do Home of Fight: notas convertidas
+  ["Renan Barão","","br","Galo","M","L",[90,87,89,98,93,91,92,92]],  // fora da lista do Home of Fight: notas convertidas
+  ["Fabrício Werdum","Vai Cavalo","br","Pesado","M","L",[77,80,74,100,86,91,89,86]],  // fora da lista do Home of Fight: notas convertidas
+  ["Deiveson Figueiredo","Deus da Guerra","br","Mosca","M","A",[86,90,83,96,87,86,91,89]],  // fora da lista do Home of Fight: notas convertidas
+  ["Gilbert Burns","Durinho","br","Meio-médio","M","A",[85,85,86,100,88,86,88,88]],  // fora da lista do Home of Fight: notas convertidas
+  ["Germaine de Randamie","The Iron Lady","nl","Pena","F","L",[91,89,70,74,89,88,92,94]],  // fora da lista do Home of Fight: notas convertidas
+  ["Cat Zingano","Alpha","us","Galo","F","L",[85,88,87,86,90,83,91,87]],  // fora da lista do Home of Fight: notas convertidas
+  ["Cláudia Gadelha","","br","Palha","F","L",[82,79,94,92,85,87,91,84]],  // fora da lista do Home of Fight: notas convertidas
 ].map((a,id)=>({id,name:a[0],nick:a[1],cc:a[2],wc:a[3],sex:a[4],era:a[5],r:a[6]}));
 
 /* ===== FOTOS =====
@@ -367,13 +420,14 @@ FIGHTERS.forEach(f=>{ if(PHOTOS[f.name]){ const fn=encodeURIComponent(PHOTOS[f.n
 
 // grupos de lutadores que o host pode combinar
 const POOLS = {
-  MA:{n:'Masculino atual',  i:'👊', f:x=>x.sex==='M'&&x.era==='A'},
-  ML:{n:'Masculino lendas', i:'🏛️', f:x=>x.sex==='M'&&x.era==='L'},
-  FA:{n:'Feminino atual',   i:'💪', f:x=>x.sex==='F'&&x.era==='A'},
-  FL:{n:'Feminino lendas',  i:'👑', f:x=>x.sex==='F'&&x.era==='L'},
+  MA:{n:'Masculino atual', i:'', f:x=>x.sex==='M'&&x.era==='A'},
+  ML:{n:'Masculino lendas', i:'', f:x=>x.sex==='M'&&x.era==='L'},
+  FA:{n:'Feminino atual', i:'', f:x=>x.sex==='F'&&x.era==='A'},
+  FL:{n:'Feminino lendas', i:'', f:x=>x.sex==='F'&&x.era==='L'},
 };
 const POOL_KEYS = Object.keys(POOLS);
-const normPool = v => { const a = Array.isArray(v) ? v.filter(k=>POOLS[k]) : []; return a.length ? [...new Set(a)] : [...POOL_KEYS]; };
+// lista de grupos marcados (pode ficar vazia enquanto o host escolhe)
+const normPool = v => Array.isArray(v) ? [...new Set(v.filter(k=>POOLS[k]))] : [...POOL_KEYS];
 const poolFighters = keys => FIGHTERS.filter(f=>keys.some(k=>POOLS[k].f(f)));
 const ROUNDS = SKILLS.length;
 const MAX_PLAYERS = 12;
@@ -388,10 +442,10 @@ const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>
 const rnd = n => Math.floor(Math.random()*n);
 const pick = a => a[rnd(a.length)];
 const now = () => Date.now();
-const flag = cc => cc ? `<img class="flg" src="https://flagcdn.com/w40/${cc.toLowerCase()}.png" alt="${cc}" onerror="this.replaceWith(document.createTextNode('${cc}'))">` : '';
+const flag = cc => cc ? `<img class="flg" src="https://flagcdn.com/w40/${cc.toLowerCase()}.png" alt="${cc}" onerror="this.remove()">` : '';
 const hash = s => { let h=0; for (const c of String(s)) h=(h*31+c.charCodeAt(0))|0; return Math.abs(h); };
 const initials = s => String(s).split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const avStyle = s => { const h=hash(s)%360; return `background:linear-gradient(135deg,hsl(${h} 70% 45%),hsl(${(h+40)%360} 70% 28%))`; };
+const avStyle = s => 'background:#1b1b1b;color:#fff;box-shadow:inset 0 -3px 0 #d20a0a';
 // tenta a pasta Lutadores/ ao lado do index.html; se não achar, tenta na mesma pasta do index.html
 function photoFail(img){ if(img.dataset.alt && !img.dataset.tried){ img.dataset.tried='1'; img.src=img.dataset.alt; return; } const el=img.parentNode; el.classList.remove('hasph'); img.remove(); }
 function bigPhoto(f){
@@ -402,7 +456,7 @@ function miniFace(f){
   return `<div class="mface ${f.photo?'hasph':''}" style="${avStyle(f.name)}"><span>${esc(initials(f.name))}</span>${f.photo?`<img src="${f.photo}" data-alt="${f.photo2}" alt="" loading="lazy" onerror="photoFail(this)">`:''}</div>`;
 }
 const ncls = v => v>=90?'n90':v>=80?'n80':v>=70?'n70':v>=60?'n60':'n0';
-const tier = o => o>=95?'GOAT do Octógono':o>=90?'Campeão linear':o>=85?'Desafiante ao cinturão':o>=80?'Top 5 da divisão':o>=75?'Top 15 do ranking':o>=70?'Card principal':o>=60?'Card preliminar':'Contender Series';
+const tier = o => o>=96?'GOAT do Octógono':o>=93?'Campeão linear':o>=90?'Desafiante ao cinturão':o>=87?'Top 5 da divisão':o>=84?'Top 15 do ranking':o>=80?'Card principal':o>=75?'Card preliminar':'Contender Series';
 let splashT;
 function splash(big, sm='', long=false){
   const el=$('#splash'); clearTimeout(splashT);
@@ -425,8 +479,8 @@ function beltSVG(val, label='OVR', w=280){
   </g>
   <polygon points="124,15 176,15 202,41 202,89 176,115 124,115 98,89 98,41" fill="#140d03" opacity=".92"/>
   <polygon points="124,15 176,15 202,41 202,89 176,115 124,115 98,89 98,41" fill="none" stroke="#f5c542" stroke-width="1.2" opacity=".6"/>
-  <text x="150" y="44" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="15" letter-spacing="3" fill="#f5c542">${esc(label)}</text>
-  <text x="150" y="98" text-anchor="middle" font-family="Bebas Neue,Impact,sans-serif" font-size="58" fill="#ffe17a">${esc(val)}</text>
+  <text x="150" y="44" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="15" letter-spacing="3" fill="#f5c542">${esc(label)}</text>
+  <text x="150" y="98" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="800" font-size="58" fill="#ffe17a">${esc(val)}</text>
   <circle cx="34" cy="65" r="6" fill="#7a5a0a"/><circle cx="266" cy="65" r="6" fill="#7a5a0a"/>
   </svg>`;
 }
@@ -559,7 +613,7 @@ function hostHandle(from, msg, via, conn){
       };
       changed(); break;
     }
-    case 'start': if(isHost && (H.phase==='lobby'||H.phase==='final')) startMatch(); break;
+    case 'start': if(isHost && (H.phase==='lobby'||H.phase==='final') && normPool(H.settings.pool).length) startMatch(); break;
     case 'lobby': if(isHost && H.phase==='final'){ H.phase='lobby'; H.order.forEach(id=>H.players[id].spectator=false); changed(); } break;
     case 'kick': {
       if(!isHost || msg.id===myId || !(H.phase==='lobby'||H.phase==='final')) return;
@@ -585,7 +639,8 @@ function deal(){
   // cada jogador recebe um lutador aleatório. Na mesma rodada ninguém recebe o mesmo
   // lutador que outro (quando há lutadores suficientes). Entre rodadas pode repetir entre jogadores,
   // mas o mesmo jogador não recebe o mesmo lutador duas vezes na partida.
-  const pool = poolFighters(normPool(H.settings.pool)).map(f=>f.id);
+  let keys = normPool(H.settings.pool); if(!keys.length) keys=[...POOL_KEYS];
+  const pool = poolFighters(keys).map(f=>f.id);
   const usedRound = new Set();
   const act = activePlayers().sort(()=>Math.random()-.5);
   for(const p of act){
@@ -976,18 +1031,18 @@ function viewHome(){
     <button class="btn red mt" id="bJoinHash">Entrar na sala</button>
   </div>`:''}
   <div class="card">
-    <button class="btn ${code?'ghost':'red'}" id="bCreate">🏟️ Criar sala</button>
+    <button class="btn ${code?'ghost':'red'}" id="bCreate">Criar sala</button>
     <div class="or">ou entre com um código</div>
     <div class="row">
       <input id="cd" class="inp code" maxlength="5" placeholder="CÓDIGO" value="${esc(code)}" autocomplete="off" autocapitalize="characters">
       <button class="btn ghost" id="bJoin" style="flex:.6">Entrar</button>
     </div>
     <div class="or">ou</div>
-    <button class="btn ghost" id="bSolo">🎯 Treinar sozinho</button>
+    <button class="btn ghost" id="bSolo">Treinar sozinho</button>
   </div>
   <div class="card">
     <details class="how">
-      <summary>📖 Como jogar</summary>
+      <summary>Como jogar</summary>
       <ol>
         <li>Crie uma sala e mande o link ou o código para os amigos.</li>
         <li>São ${ROUNDS} rounds, um para cada habilidade: ${SKILLS.map(s=>s.n).join(', ')}.</li>
@@ -998,7 +1053,7 @@ function viewHome(){
       </ol>
     </details>
   </div>
-  <p class="small center">As notas dos lutadores são estimativas baseadas no auge de cada um, não são oficiais.</p>`;
+  <p class="small center">Notas dos lutadores: Home of Fight (homeoffight.com).</p>`;
 }
 function bindHome(){
   const nm=$('#nm'), cd=$('#cd');
@@ -1016,19 +1071,19 @@ function topbar(extra=''){
   const solo=S.solo;
   return `<div class="topbar">
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-      ${solo?'<span class="chip">🎯 Treino solo</span>':`<span class="chip">Evento <b style="color:var(--gold);letter-spacing:.12em">${esc(S.code)}</b></span>`}
+      ${solo?'<span class="chip">Treino solo</span>':`<span class="chip">Evento <b style="color:#fff;letter-spacing:.14em">${esc(S.code)}</b></span>`}
       ${extra}
     </div>
     <div style="display:flex;gap:6px">
-      <button class="iconbtn" title="Som" onclick="toggleMute()">${Sound.muted?'🔇':'🔊'}</button>
-      <button class="iconbtn" title="Sair" onclick="askLeave()">🚪</button>
+      <button class="iconbtn" title="Som" onclick="toggleMute()">${Sound.muted?UI_ICON.mute:UI_ICON.sound}</button>
+      <button class="iconbtn" title="Sair" onclick="askLeave()">${UI_ICON.exit}</button>
     </div>
   </div>`;
 }
 function cornerOf(id){ const i=S.order.indexOf(id); return i%2===0?'cr':'cb'; }
 function playerRow(p, right=''){
   return `<div class="pl ${cornerOf(p.id)}"><div class="av" style="${avStyle(p.name)}">${esc(initials(p.name))}</div>
-    <div class="nm">${esc(p.name)} ${p.host?'👑':''} ${p.id===myId?'<span class="small">(você)</span>':''}</div>
+    <div class="nm">${esc(p.name)} ${p.host?'<span class="hosttag">HOST</span>':''} ${p.id===myId?'<span class="small">(você)</span>':''}</div>
     ${right}<span class="dot ${p.online?'':'off'}" title="${p.online?'online':'offline'}"></span></div>`;
 }
 function amHost(){ return Net.mode==='host'||Net.mode==='solo'; }
@@ -1043,8 +1098,8 @@ function viewLobby(){
     <div class="label">Código do evento</div>
     <div class="codebig display">${esc(S.code)}</div>
     <div class="row mt">
-      <button class="btn ghost" onclick="shareInvite()">📨 Convidar</button>
-      <button class="btn ghost" onclick="copyCode()">📋 Copiar link</button>
+      <button class="btn ghost" onclick="shareInvite()">Convidar</button>
+      <button class="btn ghost" onclick="copyCode()">Copiar link</button>
     </div>
     <p class="small mt" style="word-break:break-all">${esc(link)}</p>
   </div>`}
@@ -1063,17 +1118,17 @@ function viewLobby(){
     <label class="toggle"><input type="checkbox" id="sCasual" ${st.casual?'checked':''} ${dis} onchange="sendSettings()"> Modo casual (mostrar as notas durante o draft)</label>
   </div>
   ${hasScore?scoreTable():''}
-  ${host?`<button class="btn red" onclick="startGame()">🔔 IT'S TIME! Começar o evento</button>`:`<p class="hint">Aguardando o host bater o gongo...</p>`}`;
+  ${host?`<button class="btn red" onclick="startGame()">It's time · Começar o evento</button>`:`<p class="hint">Aguardando o host bater o gongo...</p>`}`;
 }
 function poolPicker(st, dis){
   const sel = normPool(st.pool), all = sel.length===POOL_KEYS.length;
-  const box = (id, on, extra, ic, txt, n) => `<label class="pchip ${on?'on':''} ${dis?'ro':''}"><input type="checkbox" ${id} ${on?'checked':''} ${dis} ${extra}><i>${ic}</i><span>${txt}</span><em>${n}</em></label>`;
+  const box = (id, on, extra, ic, txt, n) => `<label class="pchip ${on?'on':''} ${dis?'ro':''}"><input type="checkbox" ${id} ${on?'checked':''} ${dis} ${extra}><span>${txt}</span><em>${n}</em></label>`;
   return `<div class="small" style="margin:12px 0 6px">Lutadores da partida (marque quantos quiser)</div>
   <div class="pools">
-    ${box('id="pAll"', all, 'onchange="poolAll(this.checked)"', '🌎', 'Todos', FIGHTERS.length)}
+    ${box('id="pAll"', all, 'onchange="poolAll(this.checked)"', '', 'Todos', FIGHTERS.length)}
     ${POOL_KEYS.map(k=>box(`data-pool="${k}"`, sel.includes(k), 'onchange="sendSettings()"', POOLS[k].i, POOLS[k].n, FIGHTERS.filter(POOLS[k].f).length)).join('')}
   </div>
-  <p class="small" style="margin-top:6px">${poolFighters(sel).length} lutadores no sorteio</p>`;
+  <p class="small" style="margin-top:6px">${sel.length?poolFighters(sel).length+' lutadores no sorteio':'Marque pelo menos um grupo para começar'}</p>`;
 }
 function scoreTable(){
   const ps=S.order.map(id=>S.players[id]).slice().sort((a,b)=>b.pts-a.pts||b.wins-a.wins);
@@ -1092,7 +1147,7 @@ function viewPick(){
   const extra = `<span class="roundchip">ROUND ${S.round}/${ROUNDS}</span>${timerChip()}`;
   const others = S.order.map(id=>S.players[id]).filter(p=>!p.spectator);
   const waitline = S.solo?'':`<div class="card"><div class="label">Quem já escolheu</div><div class="waitline">
-    ${others.map(p=>`<span class="chip">${p.picked?'✅':(p.online?'⏳':'💤')} ${esc(p.name)}</span>`).join('')}</div></div>`;
+    ${others.map(p=>`<span class="chip"><span class="d ${p.picked?'ok':(p.online?'wait':'')}"></span>${esc(p.name)}</span>`).join('')}</div></div>`;
   if(!me || me.spectator){
     return `${topbar(extra)}${S.settings.timer?'<div class="timerbar" id="tBar"><i></i></div>':''}
     <div class="card center"><p style="font-weight:700">Luta em andamento.</p><p class="hint">Você entra no próximo evento. Enquanto isso, acompanhe da grade.</p></div>${waitline}`;
@@ -1102,16 +1157,16 @@ function viewPick(){
     const filled=me.slots[s];
     if(filled!=null){
       const F=FIGHTERS[filled], v=F.r[s];
-      return `<div class="slot full"><div class="sk">${sk.i} ${sk.n}</div><div class="who">${flag(F.cc)} ${esc(F.name)}</div>${casual?`<span class="nt ${ncls(v)}">${v}</span>`:''}</div>`;
+      return `<div class="slot full">${ico(s)}<div class="sk">${sk.n}</div><div class="who">${esc(F.name)}</div>${casual?`<span class="nt ${ncls(v)}">${v}</span>`:''}</div>`;
     }
     const v=f.r[s];
     return `<button class="slot open ${U.sel===s?'sel':''}" ${me.picked?'disabled':''} onclick="selSlot(${s})">
-      <div class="sk">${sk.i} ${sk.n}</div><div class="who">${me.picked?'':'Toque para escolher'}</div>${casual?`<span class="nt ${ncls(v)}">${v}</span>`:''}</button>`;
+      ${ico(s)}<div class="sk">${sk.n}</div><div class="who">${me.picked?'':'Livre'}</div>${casual?`<span class="nt ${ncls(v)}">${v}</span>`:''}</button>`;
   }).join('');
   const action = me.picked
-    ? `<div class="locked">✅ Escolha travada! Esperando os outros...</div>`
+    ? `<div class="locked">Escolha travada · esperando os outros</div>`
     : (U.sel!=null
-      ? `<button class="btn red" onclick="confirmPick()">Confirmar em ${SKILLS[U.sel].i} ${SKILLS[U.sel].n}</button>`
+      ? `<button class="btn red" onclick="confirmPick()"><span class="btnsk">${ico(U.sel)}Confirmar · ${SKILLS[U.sel].n}</span></button>`
       : `<p class="hint">Toque numa habilidade livre. Cada uma só pode ser preenchida uma vez.</p>`);
   return `${topbar(extra)}
   ${S.settings.timer?'<div class="timerbar" id="tBar"><i></i></div>':''}
@@ -1120,7 +1175,7 @@ function viewPick(){
     ${bigPhoto(f)}
     <div class="fname display">${esc(f.name)}</div>
     ${f.nick?`<div class="fnick">"${esc(f.nick)}"</div>`:''}
-    <div class="tape"><div><span>País</span><b>${flag(f.cc)} ${esc(f.cc)}</b></div><div><span>Divisão</span><b>${esc(f.wc)}</b></div><div><span>Era</span><b>${f.era==='L'?'Lenda':'Atual'}</b></div></div>
+    <div class="tape"><div><span>País</span><b>${flag(f.cc)} ${esc(f.cc.split("-")[0].toUpperCase())}</b></div><div><span>Divisão</span><b>${esc(f.wc)}</b></div><div><span>Era</span><b>${f.era==='L'?'Lenda':'Atual'}</b></div></div>
   </div>
   <div class="label" style="margin:2px 0 8px">Onde você usa ele?</div>
   <div class="slots">${slots}</div>
@@ -1132,16 +1187,16 @@ function viewReveal(){
   const casual=S.settings.casual;
   const rows = S.roundLog.map(r=>{ const p=S.players[r.id]; const F=FIGHTERS[r.f]; const sk=SKILLS[r.slot];
     return `<div class="rv"><div class="av" style="${avStyle(p?p.name:'?')}">${esc(initials(p?p.name:'?'))}</div>
-      <div style="flex:1"><b>${esc(p?p.name:'?')}</b> colocou <b>${flag(F.cc)} ${esc(F.name)}</b> em ${sk.i} ${sk.n}
+      <div style="flex:1"><b>${esc(p?p.name:'?')}</b> colocou <b>${esc(F.name)}</b> em ${ico(r.slot)} <b>${sk.n}</b>
       ${r.auto?' <span class="tag auto">no tempo</span>':''}</div>${casual?`<b class="${ncls(F.r[r.slot])}">${F.r[r.slot]}</b>`:''}</div>`; }).join('');
   return `${topbar(`<span class="roundchip">ROUND ${S.round}/${ROUNDS}</span>`)}
-  <div class="card"><div class="label">📋 Scorecard do round ${S.round}</div>${rows}</div>
+  <div class="card"><div class="label">Scorecard do round ${S.round}</div>${rows}</div>
   <p class="hint">${S.round+1<ROUNDS?'Próximo round':'Último round'} em <b id="rTxt">...</b></p>`;
 }
 function resultRows(slots, anim, baseDelay=0){
   return SKILLS.map((sk,s)=>{ const f=slots[s]; if(f==null) return ''; const F=FIGHTERS[f], v=F.r[s];
-    return `<div class="res ${anim?'pop':''}" style="animation-delay:${baseDelay+s*.22}s"><div class="ic">${sk.i}</div>${miniFace(F)}
-      <div><div class="sn">${sk.n}</div><div class="fn">${flag(F.cc)} ${esc(F.name)}</div></div>
+    return `<div class="res ${anim?'pop':''}" style="animation-delay:${baseDelay+s*.22}s"><div class="ic">${SICON[s]}</div>${miniFace(F)}
+      <div><div class="sn">${sk.n}</div><div class="fn">${esc(F.name)}</div></div>
       <div class="v ${ncls(v)}">${v}</div></div>`; }).join('');
 }
 function viewFinal(){
@@ -1170,19 +1225,19 @@ function viewFinal(){
                : `<div class="ovr display ${ncls(mine.ovr)} ${anim?'pop':''}" style="animation-delay:${md+ROUNDS*.22+.1}s">${mine.ovr}</div>`}
       <div class="tier ${anim?'pop':''}" style="animation-delay:${md+ROUNDS*.22+.2}s">${tier(mine.ovr)}</div>
       <div class="mt">${resultRows(mine.slots, anim, md)}</div>
-      <button class="btn ghost mt" onclick="copyResult()">📋 Copiar resultado pro grupo</button>
+      <button class="btn ghost mt" onclick="copyResult()">Copiar resultado pro grupo</button>
     </div>`;
   } else {
     html += `<div class="card center"><p class="hint">Você chegou no meio do evento. Você luta no próximo!</p></div>`;
   }
   if(multi){
     html += `<div class="card podium"><div class="label">Cartões dos juízes</div><p class="small" style="margin:-2px 0 8px">Desempate pela soma das 8 notas</p><div class="players">
-      ${R.rows.map(r=>`<div class="pl ${r.pos===1?'first':''}"><div class="pos ${r.pos===1?'n90':''}">${r.pos===1?'🏆':r.pos+'º'}</div>
+      ${R.rows.map(r=>`<div class="pl ${r.pos===1?'first':''}"><div class="pos" ${r.pos===1?'style="color:var(--gold)"':''}>${r.pos}º</div>
         <div class="nm">${esc(r.name)} ${r.id===myId?'<span class="small">(você)</span>':''}<div class="small">${tier(r.ovr)}</div></div>
         <div class="score"><b class="${ncls(r.ovr)}">${r.ovr}</b><div class="small">${r.sum} pts</div></div></div>`).join('')}
     </div></div>`;
     const b=R.best, w=R.worst;
-    html += `<div class="card gold"><div class="label">💰 Bônus da noite</div><div class="hl">
+    html += `<div class="card gold"><div class="label">Bônus da noite</div><div class="hl">
       <div class="bonus"><div class="k">Performance da noite</div><b>${esc(b.name)}</b>: ${esc(FIGHTERS[b.f].name)} em ${SKILLS[b.s].n} <b class="${ncls(b.v)}">(${b.v})</b></div>
       <div><div class="k">Pior decisão da noite</div><b>${esc(w.name)}</b>: ${esc(FIGHTERS[w.f].name)} em ${SKILLS[w.s].n} <b class="${ncls(w.v)}">(${w.v})</b></div>
     </div></div>`;
@@ -1193,8 +1248,8 @@ function viewFinal(){
   }
   html += `</div>`;
   if(host){
-    html += `<button class="btn red" onclick="startGame()">🔁 ${multi?'Revanche':'Lutar de novo'}</button>`;
-    if(!S.solo) html += `<button class="btn ghost mt" onclick="backLobby()">⚙️ Voltar ao lobby</button>`;
+    html += `<button class="btn red" onclick="startGame()">${multi?'Revanche':'Lutar de novo'}</button>`;
+    if(!S.solo) html += `<button class="btn ghost mt" onclick="backLobby()">Voltar ao lobby</button>`;
   } else html += `<p class="hint">Aguardando o host marcar a revanche...</p>`;
   return html;
 }
@@ -1215,14 +1270,17 @@ function sendSettings(){
   if(!amHost()) return;
   const g=id=>$(id);
   let pool = [...document.querySelectorAll('[data-pool]')].filter(x=>x.checked).map(x=>x.dataset.pool);
-  if(!pool.length){ toast('Escolha pelo menos um grupo de lutadores.'); render(); return; }
   clientSend({t:'settings', settings:{ timer:+g('#sTimer').value, pool, casual:g('#sCasual').checked }});
 }
 function poolAll(on){
-  if(!on){ toast('Para tirar o "Todos", desmarque um dos grupos.'); render(); return; }
-  document.querySelectorAll('[data-pool]').forEach(x=>x.checked=true); sendSettings();
+  // marcar "Todos" marca todos os grupos; desmarcar limpa tudo para escolher só o que quiser
+  document.querySelectorAll('[data-pool]').forEach(x=>x.checked=on); sendSettings();
 }
-function startGame(){ Sound.init(); clientSend({t:'start'}); }
+function startGame(){
+  Sound.init();
+  if(S && !normPool(S.settings.pool).length){ toast('Marque pelo menos um grupo de lutadores.'); return; }
+  clientSend({t:'start'});
+}
 function backLobby(){ clientSend({t:'lobby'}); }
 function kick(id){ clientSend({t:'kick', id}); }
 function toggleMute(){ Sound.muted=!Sound.muted; localStorage.setItem('lp_mute', Sound.muted?'1':'0'); render(); }
@@ -1240,9 +1298,9 @@ async function shareInvite(){
 async function copyCode(){ const ok=await copyText(inviteLink()); toast(ok?'Link da sala copiado!':'Código: '+S.code); }
 async function copyResult(){
   const r=S.results.rows.find(r=>r.id===myId); if(!r) return;
-  const lines=[`🏆 UFC Draft Night · Lutador Perfeito`, `Meu lutador: OVR ${r.ovr} · ${tier(r.ovr)}`, ''];
-  SKILLS.forEach((sk,s)=>{ const F=FIGHTERS[r.slots[s]]; lines.push(`${sk.i} ${sk.n}: ${F.name} (${F.r[s]})`); });
-  if(S.results.rows.length>1) lines.push('', r.pos===1?'🏆 Campeão da noite!':`Terminei em ${r.pos}º de ${S.results.rows.length}`);
+  const lines=[`UFC Draft Night · Lutador Perfeito`, `Meu lutador: OVR ${r.ovr} · ${tier(r.ovr)}`, ''];
+  SKILLS.forEach((sk,s)=>{ const F=FIGHTERS[r.slots[s]]; lines.push(`${sk.n}: ${F.name} (${F.r[s]})`); });
+  if(S.results.rows.length>1) lines.push('', r.pos===1?'Campeão da noite!':`Terminei em ${r.pos}º de ${S.results.rows.length}`);
   const ok=await copyText(lines.join('\n')); toast(ok?'Resultado copiado!':'Não consegui copiar.');
 }
 
